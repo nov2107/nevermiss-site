@@ -566,3 +566,14 @@ footer span { margin-inline-end: auto; }
   .section { padding-top: 44px; }
   .closing__card { padding: 24px 20px; }
 }
+
+/* ---------- App Store badge (launch, replaces the waitlist) ---------- */
+.get-app { display: grid; justify-items: start; gap: 12px; }
+.get-app__badge { display: inline-block; border-radius: 12px; }
+.get-app__badge img { display: block; width: 180px; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .get-app__badge { transition: scale 150ms ease-out; }
+  .get-app__badge:active { scale: 0.96; }
+}
+.get-app__note { margin: 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
+.closing__card .get-app__badge { margin-top: 8px; }

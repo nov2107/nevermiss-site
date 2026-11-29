@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NeverMiss: reach your people, even on silent</title>
-  <meta name="description" content="When you need someone, NeverMiss rings their iPhone like an alarm, even on silent or Do Not Disturb. Only the few people you choose can do it. Join the waitlist for NeverMiss on iPhone.">
+  <meta name="description" content="When you need someone, NeverMiss rings their iPhone like an alarm, even on silent or Do Not Disturb. Only the few people you choose can do it. Free on iPhone.">
   <meta name="theme-color" content="#F2F2F7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NeverMiss: reach your people, even on silent">
-  <meta property="og:description" content="One tap rings their iPhone like an alarm, even on silent. Only for the few people you choose. Join the waitlist.">
+  <meta property="og:description" content="One tap rings their iPhone like an alarm, even on silent. Only for the few people you choose. Free on iPhone.">
   <meta property="og:url" content="https://nov2107.github.io/nevermiss-site/">
   <meta property="og:image" content="https://nov2107.github.io/nevermiss-site/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </nav>
-    <a class="button button--small" href="#join" data-focus-email><span>Join <span class="hide-narrow">the </span>waitlist</span></a>
+    <a class="button button--small" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399"><span>Get <span class="hide-narrow">the </span>app</span></a>
   </div>
 </header>
 
@@ -39,19 +39,12 @@
     <div class="hero__text">
       <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
       <p class="lede">Tap once, and the person you choose hears an alarm with your name and where you are, even when their phone is on silent or Do&nbsp;Not&nbsp;Disturb. Only the few people you pick can do this.</p>
-
-      <form class="waitlist" id="join" data-source="hero" novalidate>
-        <label class="visually-hidden" for="email-hero">Email address</label>
-        <div class="waitlist__row">
-          <input class="waitlist__input" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
-          <button class="button waitlist__button" type="submit">Join the waitlist</button>
-        </div>
-        <div class="waitlist__trap" aria-hidden="true">
-          <label for="website-hero">Leave this empty</label>
-          <input id="website-hero" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <p class="waitlist__note" data-status role="status">One email when NeverMiss launches. Nothing else.</p>
-      </form>
+      <div class="get-app" id="get">
+        <a class="get-app__badge" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399">
+          <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+        </a>
+        <p class="get-app__note">Free. No ads. For iPhone with iOS 26 or later.</p>
+      </div>
     </div>
 
     <figure class="hero__phone">
@@ -159,20 +152,11 @@
 
   <section class="section closing" aria-labelledby="closing-title">
     <div class="card closing__card">
-      <h2 id="closing-title">Be the first to have it</h2>
-      <p>NeverMiss is coming to iPhone. Join the waitlist and we’ll email you once, on launch day.</p>
-      <form class="waitlist" data-source="footer" novalidate>
-        <label class="visually-hidden" for="email-footer">Email address</label>
-        <div class="waitlist__row">
-          <input class="waitlist__input" id="email-footer" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
-          <button class="button waitlist__button" type="submit">Join the waitlist</button>
-        </div>
-        <div class="waitlist__trap" aria-hidden="true">
-          <label for="website-footer">Leave this empty</label>
-          <input id="website-footer" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <p class="waitlist__note" data-status role="status">No spam. Unsubscribe by replying to that one email.</p>
-      </form>
+      <h2 id="closing-title">Get NeverMiss</h2>
+      <p>Free on iPhone. Add your people today, before the day you need them.</p>
+      <a class="get-app__badge" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399">
+        <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+      </a>
     </div>
   </section>
 </main>
@@ -186,96 +170,6 @@
 
 <script>
 (() => {
-  // Public publishable key: the waitlist table only accepts new emails (see
-  // NeverMissSkillsv1/supabase/migrations/20261008120000_waitlist.sql).
-  const ENDPOINT = 'https://nolsftstnjvgbmjnlxcf.supabase.co/rest/v1/waitlist';
-  const KEY = 'sb_publishable_azOAO3CR55dzI-IAD7Ym9A_Ckuyjc5p';
-
-  // ?ref=reddit on a shared link tells you which post the sign-up came from.
-  const ref = new URLSearchParams(location.search).get('ref');
-  const forms = document.querySelectorAll('.waitlist');
-
-  function showDone(message) {
-    forms.forEach((form) => {
-      form.classList.add('is-done');
-      form.querySelector('[data-status]').textContent = message;
-    });
-  }
-
-  forms.forEach((form) => {
-    const input = form.querySelector('input[name="email"]');
-    const button = form.querySelector('button');
-    const status = form.querySelector('[data-status]');
-    const idleNote = status.textContent;
-    const idleLabel = button.textContent;
-
-    input.addEventListener('input', () => {
-      if (form.classList.contains('is-error')) {
-        form.classList.remove('is-error');
-        input.removeAttribute('aria-invalid');
-        status.textContent = idleNote;
-      }
-    });
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (form.classList.contains('is-sending') || form.classList.contains('is-done')) return;
-
-      // Bots fill every field; people never see this one.
-      if (form.querySelector('input[name="website"]').value) {
-        showDone('You’re on the list. We’ll email you on launch day.');
-        return;
-      }
-
-      const email = input.value.trim().toLowerCase();
-      if (!input.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        form.classList.add('is-error');
-        input.setAttribute('aria-invalid', 'true');
-        status.textContent = 'Enter a full email address, like name@example.com.';
-        input.focus();
-        return;
-      }
-
-      form.classList.add('is-sending');
-      button.disabled = true;
-      button.textContent = 'Joining…';
-
-      try {
-        const response = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ email, source: (ref || form.dataset.source).slice(0, 40) }),
-        });
-        if (response.ok) {
-          showDone('You’re on the list. We’ll email you on launch day.');
-        } else if (response.status === 409) {
-          showDone('You’re already on the list. See you on launch day.');
-        } else {
-          throw new Error(String(response.status));
-        }
-      } catch {
-        form.classList.add('is-error');
-        status.textContent = 'That didn’t go through. Check your connection and try again, or email info.nevermiss@gmail.com.';
-      } finally {
-        form.classList.remove('is-sending');
-        button.disabled = false;
-        button.textContent = idleLabel;
-      }
-    });
-  });
-
-  // Header button: jump to the first form and put the cursor in the email field.
-  document.querySelectorAll('[data-focus-email]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const input = document.getElementById('email-hero');
-      if (!input || document.querySelector('.waitlist.is-done')) return;
-      event.preventDefault();
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      input.closest('form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      input.focus({ preventScroll: true });
-    });
-  });
-
   // Hairline under the header only once the page has scrolled under it.
   const header = document.querySelector('[data-header]');
   const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 4);
