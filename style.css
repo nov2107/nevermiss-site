@@ -85,10 +85,8 @@ body {
   border-radius: var(--radius-control);
   transition: background-color 150ms ease-out, color 150ms ease-out;
 }
-.site-header nav a[aria-current="page"] {
-  color: var(--color-text);
-  background: var(--color-bg-card);
-}
+/* Current page: darker text only. A filled pill made the gaps look uneven from page to page. */
+.site-header nav a[aria-current="page"] { color: var(--color-text); }
 @media (hover: hover) {
   .site-header nav a:not([aria-current]):hover { color: var(--color-text); }
 }
