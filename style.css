@@ -606,10 +606,9 @@ footer span { margin-inline-end: auto; }
 
 /* ======================================================================
    Support, Privacy, Terms: same header, title and question styles as the
-   landing page, in the narrower 720px reading column. The header lines up
-   with that column so the logo sits above the page title.
+   landing page, in the narrower 720px reading column. The header keeps the
+   landing page's width so it doesn't jump between pages.
    ====================================================================== */
-.subpage .site-header__inner { max-width: 720px; }
 .subpage main { padding-top: 48px; }
 .subpage h1 {
   font-size: clamp(2.25rem, 1.8rem + 2vw, 2.75rem);
