@@ -126,16 +126,6 @@ h2 {
 }
 h2:first-child { margin-top: 0; }
 
-.section-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-secondary);
-  margin: 36px 0 8px;
-  padding: 0 20px;
-}
-
 p { margin: 0 0 0.9em; }
 ul { margin: 0 0 0.9em; padding-inline-start: 1.25em; }
 li { margin-bottom: 0.45em; }
@@ -209,46 +199,6 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   .button:active { scale: 0.96; }
 }
-
-/* ---------- FAQ: grouped list, like iOS Settings ---------- */
-.faq { padding: 0; overflow: hidden; }
-.faq details + details { border-top: 1px solid var(--color-separator); }
-.faq summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  min-height: 56px;
-  font-weight: 600;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 150ms ease-out;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--color-text-secondary);
-  border-bottom: 2px solid var(--color-text-secondary);
-  rotate: 45deg;
-  translate: 0 -2px;
-}
-.faq details[open] summary::after { rotate: 225deg; translate: 0 2px; }
-@media (prefers-reduced-motion: no-preference) {
-  .faq summary::after { transition: rotate 200ms ease-out, translate 200ms ease-out; }
-}
-@media (hover: hover) {
-  .faq summary:hover { background: #F6F6F8; }
-}
-.faq summary::selection { background: var(--color-text); color: var(--color-on-accent); }
-
-:focus-visible { outline-offset: -3px; border-radius: 0; }
-.faq .answer { padding: 0 20px 18px; color: var(--color-text); }
-.faq .answer p { margin: 0; max-width: 62ch; }
 
 /* ---------- Table (privacy legal bases) ---------- */
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; margin: 8px 0 1.2em; }
@@ -492,7 +442,7 @@ footer span { margin-inline-end: auto; }
 }
 
 /* ---------- Waitlist form ---------- */
-.waitlist { max-width: 480px; }
+.waitlist { max-width: 480px; scroll-margin-top: 96px; } /* clear of the sticky header */
 .waitlist__row { display: flex; gap: 8px; }
 .waitlist__input {
   flex: 1;
@@ -653,3 +603,24 @@ footer span { margin-inline-end: auto; }
 
 /* The emergency-service line: small, but always there. */
 .notice-line { margin: 40px 4px 0; font-size: 0.875rem; color: var(--color-text-secondary); max-width: 52ch; }
+
+/* ======================================================================
+   Support, Privacy, Terms: same header, title and question styles as the
+   landing page, in the narrower 720px reading column. The header lines up
+   with that column so the logo sits above the page title.
+   ====================================================================== */
+.subpage .site-header__inner { max-width: 720px; }
+.subpage main { padding-top: 48px; }
+.subpage h1 {
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.subpage .page-title { margin-bottom: 28px; }
+.subtitle--lead { font-size: 1.0625rem; margin-top: 12px; max-width: 48ch; }
+.page-section { margin: 56px 4px 16px; }
+
+@media (max-width: 480px) {
+  .subpage main { padding-top: 32px; }
+  .page-section { margin-top: 44px; }
+}
