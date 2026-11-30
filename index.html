@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,31 +36,36 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__text">
-      <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
-      <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
+    <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
+    <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
 
-      <form class="waitlist" id="join" data-source="hero" novalidate>
-        <label class="visually-hidden" for="email-hero">Email address</label>
-        <div class="waitlist__row">
-          <input class="waitlist__input" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
-          <button class="button waitlist__button" type="submit">Join the waitlist</button>
-        </div>
-        <div class="waitlist__trap" aria-hidden="true">
-          <label for="website-hero">Leave this empty</label>
-          <input id="website-hero" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <p class="waitlist__note" data-status role="status">One email when NeverMiss launches. Nothing else.</p>
-      </form>
-    </div>
-
-    <figure class="hero__phone">
-      <div class="hero__device">
-        <img class="device" src="img/alert-screen.jpg?v=4" width="700" height="1522"
-             alt="NeverMiss alert on the receiver’s iPhone: Mom needs you now, with her location on a map, reply buttons On my way and Call you in 5, and a Call back button.">
+    <form class="waitlist" id="join" data-source="hero" novalidate>
+      <label class="visually-hidden" for="email-hero">Email address</label>
+      <div class="waitlist__row">
+        <input class="waitlist__input" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
+        <button class="button waitlist__button" type="submit">Join the waitlist</button>
       </div>
-      <figcaption>First an alarm, even on silent. Then this, when they open it.</figcaption>
-    </figure>
+      <div class="waitlist__trap" aria-hidden="true">
+        <label for="website-hero">Leave this empty</label>
+        <input id="website-hero" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="waitlist__note" data-status role="status">One email when NeverMiss launches. Nothing else.</p>
+    </form>
+
+    <div class="hero__stage" role="img" aria-label="Three iPhones. Left: you tap I need you. Middle: their locked phone, on silent, rings with a NeverMiss alarm: Mom needs you. Right: when they open it, they see where you are and can answer On my way.">
+      <img class="hero__phone hero__phone--side" src="img/step-home.jpg?v=2" width="700" height="1522" alt="">
+      <div class="hero__phone lock">
+        <div class="lock__silent"><span class="lock__bell"></span>Silent mode</div>
+        <div class="lock__date">Tuesday 14 March</div>
+        <div class="lock__time">23:47</div>
+        <div class="lock__alarm">
+          <span class="lock__icon"></span>
+          <span class="lock__words"><small>NeverMiss</small><strong>Mom needs you</strong></span>
+          <span class="lock__close"></span>
+        </div>
+      </div>
+      <img class="hero__phone hero__phone--side" src="img/alert-screen.jpg?v=4" width="700" height="1522" alt="">
+    </div>
   </section>
 
   <section class="section" aria-labelledby="how-title">
