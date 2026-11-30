@@ -1,0 +1,184 @@
+/* PROTOTYPE (branch prototype/hero, never merge): styles for hero variants B and C
+   and the variant switcher bar. */
+
+body { overflow-x: clip; }
+
+/* ---------- B: centered, three phones below ---------- */
+.hero--b {
+  display: block;
+  text-align: center;
+  padding-top: 56px;
+}
+.hero--b h1 { max-width: 16ch; margin-inline: auto; }
+.hero--b .lede { margin-inline: auto; }
+.hero--b .waitlist { margin-inline: auto; text-align: start; }
+.hero-b__stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  margin-top: 48px;
+  height: 460px;
+  overflow: hidden;
+  /* Fade the bottom of the phones into the page, like they continue below. */
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.hero-b__phone {
+  display: block;
+  height: auto;
+  border: 8px solid var(--color-text);
+  border-radius: 44px;
+  background: var(--color-text);
+  box-shadow: 0 24px 48px -16px rgb(10 10 10 / 0.28);
+  align-self: flex-start;
+}
+.hero-b__phone--main { width: 280px; position: relative; z-index: 1; }
+.hero-b__phone--side { width: 230px; margin-top: 70px; opacity: 0.96; }
+.hero-b__phone--side:first-child { margin-inline-end: -40px; rotate: -4deg; }
+.hero-b__phone--side:last-child { margin-inline-start: -40px; rotate: 4deg; }
+
+@media (max-width: 640px) {
+  .hero--b { padding-top: 36px; }
+  .hero-b__stage { height: 380px; margin-top: 36px; }
+  .hero-b__phone--main { width: 240px; }
+  .hero-b__phone--side { width: 180px; }
+  .hero-b__phone--side:first-child { margin-inline-end: -90px; }
+  .hero-b__phone--side:last-child { margin-inline-start: -90px; }
+}
+
+/* ---------- C: full-width dark band with a lock screen drawn in HTML ---------- */
+.hero--c {
+  --c-ink-2: #A1A1A6; /* 7.9:1 on #0A0A0A */
+  margin-inline: calc(50% - 50vw);
+  padding: 64px max(var(--space-gutter), calc(50vw - 440px)) 72px;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.hero--c .lede { color: var(--c-ink-2); }
+.hero--c .waitlist__input { border-color: #2C2C2E; }
+.hero--c .waitlist__button { background: #FFFFFF; color: #0A0A0A; }
+@media (hover: hover) { .hero--c .waitlist__button:hover { background: #E5E5EA; } }
+.hero--c .waitlist__note { color: var(--c-ink-2); }
+.hero--c .waitlist.is-done .waitlist__note { color: #0A0A0A; }
+.hero--c :focus-visible { outline-color: #FFFFFF; }
+.hero--c ::selection { background: #FFFFFF; color: #0A0A0A; }
+
+.hero-c__lock { margin: 0; }
+.lock {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 52px;
+  border: 9px solid #2C2C2E;
+  background: radial-gradient(120% 70% at 50% 0%, #1C1C1E, #000 70%);
+  padding: 22px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+.lock__silent {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FF453A;
+  background: rgb(255 69 58 / 0.14);
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+}
+/* A bell with a slash, drawn so nothing loads. */
+.lock__bell {
+  width: 10px; height: 10px;
+  border: 2px solid currentColor;
+  border-bottom-width: 0;
+  border-radius: 6px 6px 1px 1px;
+  position: relative;
+}
+.lock__bell::after {
+  content: ""; position: absolute; left: -4px; top: 3px;
+  width: 16px; height: 2px; background: currentColor; rotate: -45deg;
+}
+.lock__date { margin-top: 28px; font-size: 1rem; font-weight: 600; color: rgb(255 255 255 / 0.7); }
+.lock__time {
+  font-size: 5.25rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgb(255 255 255 / 0.85);
+  font-variant-numeric: tabular-nums;
+}
+/* The banner copies the real NeverMiss alarm on iOS: black pill, red clock, red title. */
+.lock__alarm {
+  margin-top: auto;
+  margin-bottom: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  gap: 8px;
+  border-radius: 30px;
+  background: #000;
+  box-shadow: 0 0 0 1px #2C2C2E, 0 18px 40px -10px rgb(255 59 48 / 0.35);
+}
+.lock__icon {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: #E8402A;
+  position: relative;
+}
+.lock__icon::before, .lock__icon::after {
+  content: ""; position: absolute; left: 16px; top: 8px;
+  width: 2.5px; height: 10px; background: #000; border-radius: 2px;
+}
+.lock__icon::after { top: 16px; left: 16px; width: 8px; height: 2.5px; }
+.lock__words { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+.lock__words small { font-size: 0.75rem; color: rgb(232 64 42 / 0.7); }
+.lock__words strong { font-size: 0.9375rem; font-weight: 600; color: #FF5A45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lock__btn { flex: none; width: 32px; height: 32px; border-radius: 50%; position: relative; }
+.lock__btn--go { background: rgb(232 64 42 / 0.25); }
+.lock__btn--go::after {
+  content: ""; position: absolute; inset: 9px;
+  background: #FF5A45;
+  clip-path: polygon(100% 0, 0 45%, 45% 55%, 55% 100%);
+}
+.lock__btn--x { background: #2C2C2E; }
+.lock__btn--x::before, .lock__btn--x::after {
+  content: ""; position: absolute; left: 9px; top: 15px; width: 14px; height: 2px;
+  background: #FFF; rotate: 45deg; border-radius: 1px;
+}
+.lock__btn--x::after { rotate: -45deg; }
+
+@media (max-width: 820px) {
+  .hero--c { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 48px; }
+  .hero-c__lock { justify-self: center; }
+  .lock { width: 270px; }
+  .lock__time { font-size: 4.5rem; }
+}
+
+/* ---------- Switcher bar: clearly not part of the design ---------- */
+.proto-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #FFD60A;
+  color: #000;
+  font: 600 0.875rem/1 ui-monospace, Menlo, monospace;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+  white-space: nowrap;
+}
+.proto-bar span { padding: 0 8px; }
+.proto-bar button {
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: #000; color: #FFD60A; font: inherit; cursor: pointer;
+}
