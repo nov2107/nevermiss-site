@@ -182,3 +182,32 @@ body { overflow-x: clip; }
   width: 36px; height: 36px; border: 0; border-radius: 50%;
   background: #000; color: #FFD60A; font: inherit; cursor: pointer;
 }
+
+/* ---------- D: B's layout, C's lock screen in light ---------- */
+.hero--d .hero-b__stage { height: 520px; }
+.lock--light {
+  width: 280px;
+  aspect-ratio: 700 / 1522;
+  border: 8px solid var(--color-text);
+  border-radius: 44px;
+  background: linear-gradient(180deg, #E9E7F2 0%, #F6F3EE 55%, #EDE7DF 100%);
+  padding: 20px 10px;
+  text-align: center;
+}
+.lock--light .lock__silent { color: #CB2D19; background: rgb(203 45 25 / 0.1); }
+.lock--light .lock__date { color: rgb(10 10 10 / 0.6); }
+.lock--light .lock__time { color: rgb(10 10 10 / 0.82); font-size: 4.75rem; }
+/* The alarm banner stays black: that's how iOS shows it on any wallpaper. */
+.lock--light .lock__alarm { margin-bottom: 30px; box-shadow: 0 16px 32px -10px rgb(203 45 25 / 0.45); text-align: start; }
+@media (max-width: 640px) {
+  .hero--d .hero-b__stage { height: 420px; }
+  .lock--light { width: 240px; }
+  .lock--light .lock__time { font-size: 4rem; }
+  .lock--light .lock__words small { display: none; }
+}
+.lock--light .lock__alarm { margin-top: 28px; margin-bottom: 0; }
+/* Narrower phone than C: drop the location button so "Mom needs you" fits whole. */
+.lock--light .lock__btn--go { display: none; }
+.lock--light .lock__alarm { padding: 8px 8px 8px 10px; }
+@media (max-width: 640px) { .lock--light .lock__icon { width: 30px; height: 30px; } .lock--light .lock__icon::before, .lock--light .lock__icon::after { left: 14px; } }
+@media (max-width: 640px) { .lock--light .lock__words strong { font-size: 0.875rem; overflow: visible; } .lock--light { padding-inline: 8px; } }

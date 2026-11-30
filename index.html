@@ -124,10 +124,44 @@
     </section>
   </template>
 
+  <template id="hero-D" data-name="B + light lock screen">
+    <section class="hero hero--b hero--d" aria-labelledby="hero-title">
+      <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
+      <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
+      <form class="waitlist" id="join" data-source="hero" novalidate>
+        <label class="visually-hidden" for="email-hero">Email address</label>
+        <div class="waitlist__row">
+          <input class="waitlist__input" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
+          <button class="button waitlist__button" type="submit">Join the waitlist</button>
+        </div>
+        <div class="waitlist__trap" aria-hidden="true">
+          <label for="website-hero">Leave this empty</label>
+          <input id="website-hero" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="waitlist__note" data-status role="status">One email when NeverMiss launches. Nothing else.</p>
+      </form>
+      <div class="hero-b__stage" role="img" aria-label="Three iPhones. Left: you tap I need you. Middle: their locked phone, on silent, rings with a NeverMiss alarm: Mom needs you. Right: when they open it, they see where you are and can answer On my way.">
+        <img class="hero-b__phone hero-b__phone--side" src="img/step-home.jpg?v=2" width="700" height="1522" alt="">
+        <div class="hero-b__phone hero-b__phone--main lock lock--light">
+          <div class="lock__silent"><span class="lock__bell"></span>Silent mode</div>
+          <div class="lock__date">Tuesday 14 March</div>
+          <div class="lock__time">23:47</div>
+          <div class="lock__alarm">
+            <span class="lock__icon"></span>
+            <span class="lock__words"><small>NeverMiss</small><strong>Mom needs you</strong></span>
+            <span class="lock__btn lock__btn--go"></span>
+            <span class="lock__btn lock__btn--x"></span>
+          </div>
+        </div>
+        <img class="hero-b__phone hero-b__phone--side" src="img/alert-screen.jpg?v=4" width="700" height="1522" alt="">
+      </div>
+    </section>
+  </template>
+
   <script>
   // PROTOTYPE: swap the hero before the page script wires up the forms.
   (() => {
-    const keys = ['A', 'B', 'C'];
+    const keys = ['A', 'B', 'C', 'D'];
     const params = new URLSearchParams(location.search);
     const current = keys.includes(params.get('variant')) ? params.get('variant') : 'A';
     if (current !== 'A') {
@@ -138,7 +172,7 @@
 
     // Never show the bar on the live site.
     if (location.hostname.endsWith('nevermissalerts.com') || location.hostname.endsWith('github.io')) return;
-    const names = { A: 'Current', B: 'Centered, phones below', C: 'Dark lock screen' };
+    const names = { A: 'Current', B: 'Centered, phones below', C: 'Dark lock screen', D: 'B + light lock screen' };
     const go = (step) => {
       const next = keys[(keys.indexOf(current) + step + keys.length) % keys.length];
       params.set('variant', next);
