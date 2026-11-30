@@ -360,46 +360,135 @@ footer span { margin-inline-end: auto; }
 }
 .section__intro { color: var(--color-text-secondary); margin: -4px 4px 16px; max-width: 56ch; }
 
-/* ---------- Hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 48px;
-  padding-top: 56px;
-}
+/* ---------- Hero: centred text, three phones below ---------- */
+.landing { overflow-x: clip; } /* the tilted side phones overhang on small screens */
+.hero { text-align: center; padding-top: 56px; }
 .hero h1 {
   font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
-  max-width: 14ch;
+  max-width: 16ch;
+  margin-inline: auto;
 }
 .lede {
   font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
   max-width: 44ch;
-  margin: 20px 0 28px;
+  margin: 20px auto 28px;
 }
+.hero .waitlist { margin-inline: auto; text-align: start; }
 
-.hero__phone { margin: 0; display: grid; justify-items: center; gap: 12px; }
-.hero__phone figcaption { font-size: 0.875rem; color: var(--color-text-secondary); }
-/* A real simulator screenshot in a phone outline drawn here, so it stays sharp at any size. */
-.device {
+/* Left: you tap. Middle: their locked phone rings. Right: what they see when they open it.
+   The bottom fades into the page, as if the phones continue below. */
+.hero__stage {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+  height: 520px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.hero__phone {
   display: block;
-  width: 300px;
-  max-width: 100%;
   height: auto;
-  border: 9px solid var(--color-text);
-  border-radius: 52px;
+  border: 8px solid var(--color-text);
+  border-radius: 44px;
   background: var(--color-text);
   box-shadow: 0 24px 48px -16px rgb(10 10 10 / 0.28);
+  align-self: flex-start;
 }
-.hero__device { position: relative; }
+.hero__phone--side { width: 230px; margin-top: 70px; }
+.hero__phone--side:first-child { margin-inline-end: -40px; rotate: -4deg; }
+.hero__phone--side:last-child { margin-inline-start: -40px; rotate: 4deg; }
 
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; }
-  .device { width: 270px; }
+/* The middle phone is drawn here, not a picture: a light lock screen on Silent
+   with the NeverMiss alarm banner as iOS shows it. */
+.lock {
+  position: relative;
+  z-index: 1;
+  width: 280px;
+  aspect-ratio: 700 / 1522;
+  background: linear-gradient(180deg, #E9E7F2 0%, #F6F3EE 55%, #EDE7DF 100%);
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+.lock__silent {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #CB2D19;
+  background: rgb(203 45 25 / 0.1);
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+}
+.lock__bell { /* bell with a slash */
+  width: 10px; height: 10px;
+  border: 2px solid currentColor;
+  border-bottom-width: 0;
+  border-radius: 6px 6px 1px 1px;
+  position: relative;
+}
+.lock__bell::after {
+  content: ""; position: absolute; left: -4px; top: 3px;
+  width: 16px; height: 2px; background: currentColor; rotate: -45deg;
+}
+.lock__date { margin-top: 28px; font-size: 1rem; font-weight: 600; color: rgb(10 10 10 / 0.6); }
+.lock__time {
+  font-size: 4.75rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgb(10 10 10 / 0.82);
+  font-variant-numeric: tabular-nums;
+}
+/* Black pill, red clock, red title: the real NeverMiss alarm. It stays black on any wallpaper. */
+.lock__alarm {
+  margin-top: 28px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 30px;
+  background: #000;
+  text-align: start;
+  box-shadow: 0 0 0 1px #2C2C2E, 0 16px 32px -10px rgb(203 45 25 / 0.45);
+}
+.lock__icon { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E8402A; position: relative; }
+.lock__icon::before, .lock__icon::after {
+  content: ""; position: absolute; left: 16px; top: 8px;
+  width: 2.5px; height: 10px; background: #000; border-radius: 2px;
+}
+.lock__icon::after { top: 16px; width: 8px; height: 2.5px; }
+.lock__words { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+.lock__words small { font-size: 0.75rem; color: rgb(232 64 42 / 0.7); }
+.lock__words strong { font-size: 0.9375rem; font-weight: 600; color: #FF5A45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lock__close { flex: none; width: 32px; height: 32px; border-radius: 50%; position: relative; background: #2C2C2E; }
+.lock__close::before, .lock__close::after {
+  content: ""; position: absolute; left: 9px; top: 15px; width: 14px; height: 2px;
+  background: #FFF; rotate: 45deg; border-radius: 1px;
+}
+.lock__close::after { rotate: -45deg; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 36px; }
+  .hero__stage { height: 420px; margin-top: 36px; }
+  .hero__phone--side { width: 180px; }
+  .hero__phone--side:first-child { margin-inline-end: -90px; }
+  .hero__phone--side:last-child { margin-inline-start: -90px; }
+  .lock { width: 240px; padding-inline: 8px; }
+  .lock__time { font-size: 4rem; }
+  .lock__words small { display: none; }
+  .lock__words strong { font-size: 0.875rem; overflow: visible; }
+  .lock__icon { width: 30px; height: 30px; }
+  .lock__icon::before, .lock__icon::after { left: 14px; }
 }
 
 /* ---------- Waitlist form ---------- */
@@ -567,6 +656,7 @@ footer span { margin-inline-end: auto; }
 }
 .get-app__note { margin: 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
 .closing__card .get-app__badge { margin-top: 8px; }
+.hero .get-app { justify-items: center; }
 
 /* ---------- Rules: three short lines ---------- */
 .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }

@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,28 +37,34 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__text">
-      <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
-      <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
-      <div class="get-app" id="get">
-        <a class="get-app__badge" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399">
-          <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
-        </a>
-        <p class="get-app__note">Free. No ads. For iPhone with iOS 26 or later.</p>
-      </div>
+    <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
+    <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
+    <div class="get-app" id="get">
+      <a class="get-app__badge" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399">
+        <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+      </a>
+      <p class="get-app__note">Free. No ads. For iPhone with iOS 26 or later.</p>
     </div>
 
-    <figure class="hero__phone">
-      <div class="hero__device">
-        <img class="device" src="img/alert-screen.jpg?v=4" width="700" height="1522"
-             alt="NeverMiss alert on the receiver’s iPhone: Mom needs you now, with her location on a map, reply buttons On my way and Call you in 5, and a Call back button.">
+    <div class="hero__stage" role="img" aria-label="Three iPhones. Left: you tap I need you. Middle: their locked phone, on silent, rings with a NeverMiss alarm: Mom needs you. Right: when they open it, they see where you are and can answer On my way.">
+      <img class="hero__phone hero__phone--side" src="img/step-home.jpg?v=2" width="700" height="1522" alt="">
+      <div class="hero__phone lock">
+        <div class="lock__silent"><span class="lock__bell"></span>Silent mode</div>
+        <div class="lock__date">Tuesday 14 March</div>
+        <div class="lock__time">23:47</div>
+        <div class="lock__alarm">
+          <span class="lock__icon"></span>
+          <span class="lock__words"><small>NeverMiss</small><strong>Mom needs you</strong></span>
+          <span class="lock__close"></span>
+        </div>
       </div>
-      <figcaption>First an alarm, even on silent. Then this, when they open it.</figcaption>
-    </figure>
+      <img class="hero__phone hero__phone--side" src="img/alert-screen.jpg?v=4" width="700" height="1522" alt="">
+    </div>
   </section>
 
   <section class="section" aria-labelledby="how-title">
     <h2 class="section__title" id="how-title">How it works</h2>
+    <p class="section__intro">Phones live on silent: in meetings, at the gym, at the cinema. So the one call that really matters is the one that gets missed.</p>
     <ol class="steps">
       <li class="step">
         <img class="step__shot" src="img/step-home.jpg?v=2" width="700" height="1522" loading="lazy"
