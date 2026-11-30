@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="landing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +51,7 @@
       </div>
       <p class="waitlist__note" data-status role="status">One email when NeverMiss launches. Nothing else.</p>
     </form>
+    <p class="android-link"><a href="#android" data-open-android>On Android? Get an email when it’s ready</a></p>
 
     <div class="hero__stage" role="img" aria-label="Three iPhones. Left: you tap I need you. Middle: their locked phone, on silent, rings with a NeverMiss alarm: Mom needs you. Right: when they open it, they see where you are and can answer On my way.">
       <img class="hero__phone hero__phone--side" src="img/step-home.jpg?v=2" width="700" height="1522" alt="">
@@ -119,9 +120,21 @@
         <summary>Is it free?</summary>
         <p>Yes. Downloading NeverMiss and sending alerts is free, with no ads.</p>
       </details>
-      <details>
+      <details id="android-question">
         <summary>Is there an Android version?</summary>
-        <p>Not yet. NeverMiss is for iPhone with iOS 26 or later, and the people you alert need it too.</p>
+        <p>Not yet. NeverMiss is for iPhone with iOS 26 or later, and the people you alert need it too. Leave your email and we’ll tell you once, when it’s on Android.</p>
+        <form class="waitlist waitlist--android" id="android" data-source="android" data-list="android" novalidate>
+          <label class="visually-hidden" for="email-android">Email address</label>
+          <div class="waitlist__row">
+            <input class="waitlist__input" id="email-android" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
+            <button class="button waitlist__button" type="submit">Tell me</button>
+          </div>
+          <div class="waitlist__trap" aria-hidden="true">
+            <label for="website-android">Leave this empty</label>
+            <input id="website-android" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="waitlist__note" data-status role="status">One email when NeverMiss is on Android. Nothing else.</p>
+        </form>
       </details>
       <details>
         <summary>Who sees my location?</summary>
@@ -174,12 +187,19 @@
   const ref = new URLSearchParams(location.search).get('ref');
   const forms = document.querySelectorAll('.waitlist');
 
-  function showDone(message) {
+  // The iPhone forms finish together; the Android form is its own list.
+  function showDone(message, list) {
     forms.forEach((form) => {
+      if ((form.dataset.list || 'iphone') !== list) return;
       form.classList.add('is-done');
       form.querySelector('[data-status]').textContent = message;
     });
   }
+
+  const MESSAGES = {
+    iphone: { done: 'You’re on the list. We’ll email you on launch day.', again: 'You’re already on the list. See you on launch day.' },
+    android: { done: 'You’re on the list. We’ll email you when NeverMiss is on Android.', again: 'This email is already on our list.' },
+  };
 
   forms.forEach((form) => {
     const input = form.querySelector('input[name="email"]');
@@ -187,6 +207,7 @@
     const status = form.querySelector('[data-status]');
     const idleNote = status.textContent;
     const idleLabel = button.textContent;
+    const list = form.dataset.list || 'iphone';
 
     input.addEventListener('input', () => {
       if (form.classList.contains('is-error')) {
@@ -202,7 +223,7 @@
 
       // Bots fill every field; people never see this one.
       if (form.querySelector('input[name="website"]').value) {
-        showDone('You’re on the list. We’ll email you on launch day.');
+        showDone(MESSAGES[list].done, list);
         return;
       }
 
@@ -223,12 +244,12 @@
         const response = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ email, source: (ref || form.dataset.source).slice(0, 40) }),
+          body: JSON.stringify({ email, source: (list === 'android' ? 'android' + (ref ? '-' + ref : '') : ref || form.dataset.source).slice(0, 40) }),
         });
         if (response.ok) {
-          showDone('You’re on the list. We’ll email you on launch day.');
+          showDone(MESSAGES[list].done, list);
         } else if (response.status === 409) {
-          showDone('You’re already on the list. See you on launch day.');
+          showDone(MESSAGES[list].again, list);
         } else {
           throw new Error(String(response.status));
         }
@@ -247,13 +268,26 @@
   document.querySelectorAll('[data-focus-email]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const input = document.getElementById('email-hero');
-      if (!input || document.querySelector('.waitlist.is-done')) return;
+      if (!input || document.getElementById('join').classList.contains('is-done')) return;
       event.preventDefault();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       input.closest('form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       input.focus({ preventScroll: true });
     });
   });
+
+  // "On Android?" link (and arriving at #android): open that question, cursor in its email field.
+  function openAndroid() {
+    document.getElementById('android-question').open = true;
+    const input = document.getElementById('email-android');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    input.closest('form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-open-android]').forEach((link) => {
+    link.addEventListener('click', (event) => { event.preventDefault(); openAndroid(); });
+  });
+  if (location.hash === '#android') openAndroid();
 
   // Arriving from another page's "Join the waitlist" (index.html#join): cursor in the email field.
   if (location.hash === '#join') document.getElementById('email-hero').focus({ preventScroll: true });
