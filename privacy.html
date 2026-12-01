@@ -8,17 +8,23 @@
   <meta name="apple-itunes-app" content="app-id=6814851399">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
-<body>
+<body class="subpage">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="brand" href="index.html">NeverMiss</a>
-  <nav aria-label="Site">
-    <a href="support.html">Support</a>
-    <a href="privacy.html" aria-current="page">Privacy</a>
-    <a href="terms.html">Terms</a>
-  </nav>
+<header class="site-header site-header--sticky" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img class="brand__icon" src="img/icon-96.png" width="32" height="32" alt="">
+      NeverMiss
+    </a>
+    <nav aria-label="Site" class="site-header__nav">
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <a class="button button--small" href="https://apps.apple.com/app/nevermiss-emergency-alerts/id6814851399"><span>Get <span class="hide-narrow">the </span>app</span></a>
+  </div>
 </header>
 
 <main id="main">
@@ -41,7 +47,7 @@
       <li><strong>Your location, with an alert.</strong> When you send an alert and you’ve allowed location access, your phone sends its location with that alert. The person you alert sees it, and we store it with the alert. We never collect your location at any other time, and never in the background.</li>
       <li><strong>Device token.</strong> A code from Apple that lets us send notifications to your iPhone.</li>
       <li><strong>Messages you send us.</strong> If you email us or use the Report button (which opens an email), we keep that email and your address so we can reply and act on it.</li>
-      <li><strong>Waitlist email.</strong> If you join the waitlist on our website, we store your email address and the date. We use it once, to tell you when NeverMiss launches, then delete the list. We never share or sell it. Reply to that email or write to us to be removed sooner.</li>
+      <li><strong>Waitlist email.</strong> If you join the waitlist on our website, we store your email address and the date. We use it once, to tell you when NeverMiss launches (or, if you signed up for Android, when it comes to Android), then delete it. We never share or sell it. Reply to that email or write to us to be removed sooner.</li>
     </ul>
 
     <h2>Health and other sensitive information</h2>
@@ -97,7 +103,7 @@
         <tr><td data-label="What we do">Deliver alerts and invites, keep alert history</td><td data-label="Information involved">Phone numbers, your name, device token, alert status</td><td data-label="Legal basis">Needed to provide the service you asked for (contract)</td></tr>
         <tr><td data-label="What we do">Send your location with an alert</td><td data-label="Information involved">Location</td><td data-label="Legal basis">Your consent (location permission), which you can turn off at any time</td></tr>
         <tr><td data-label="What we do">Handle blocks, reports and abuse</td><td data-label="Information involved">Blocks, reports, alert records</td><td data-label="Legal basis">Our legitimate interest in keeping users safe</td></tr>
-        <tr><td data-label="What we do">Email you once when NeverMiss launches</td><td data-label="Information involved">Waitlist email address</td><td data-label="Legal basis">Your consent (joining the waitlist), which you can withdraw at any time</td></tr>
+        <tr><td data-label="What we do">Email you once when NeverMiss launches, or when it comes to Android</td><td data-label="Information involved">Waitlist email address</td><td data-label="Legal basis">Your consent (joining the waitlist), which you can withdraw at any time</td></tr>
         <tr><td data-label="What we do">Answer your emails</td><td data-label="Information involved">Email address, message</td><td data-label="Legal basis">Our legitimate interest in supporting users</td></tr>
         <tr><td data-label="What we do">Comply with legal requests</td><td data-label="Information involved">Any of the above, as required</td><td data-label="Legal basis">Legal obligation</td></tr>
       </tbody>
@@ -126,10 +132,19 @@
   </article>
 </main>
 <footer>
-  <span>NeverMiss</span>
+  <span>© 2026 NeverMiss</span>
   <a href="support.html">Support</a>
   <a href="privacy.html">Privacy Policy</a>
   <a href="terms.html">Terms of Use</a>
 </footer>
+<script>
+  // Hairline under the header only once the page has scrolled under it.
+  (() => {
+    const header = document.querySelector('[data-header]');
+    const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 4);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 </body>
 </html>
