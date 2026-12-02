@@ -9,7 +9,16 @@
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=13">
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_peXSXQvTBxrzciv7vVqHLkNRiBFkf3FQihYGoxMPf6L3', {
+      api_host: 'https://eu.i.posthog.com',
+      cookieless_mode: 'always',
+      disable_session_recording: true
+    });
+  </script>
 </head>
+
 <body class="subpage">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header site-header--sticky" data-header>
@@ -30,7 +39,7 @@
 <main id="main">
   <div class="page-title">
     <h1>Privacy Policy</h1>
-    <p class="subtitle">Last updated: 1 December 2026</p>
+    <p class="subtitle">Last updated: 2 December 2026</p>
   </div>
   <article class="card prose">
     <p>NeverMiss lets people who have saved each other’s phone numbers send an urgent alert that can get through Do Not Disturb. This policy explains what information we collect, why, who we share it with, and what you can do about it.</p>
@@ -47,6 +56,7 @@
       <li><strong>Your location, with an alert.</strong> When you send an alert and you’ve allowed location access, your phone sends its location with that alert. The person you alert sees it, and we store it with the alert. We never collect your location at any other time, and never in the background.</li>
       <li><strong>Device token.</strong> A code from Apple that lets us send notifications to your iPhone.</li>
       <li><strong>Anonymous app use.</strong> The app records which setup steps you reach (for example, whether you allowed alarms), and when an alert is sent or opened, so we can see where people get stuck and fix it. Each phone gets a random ID that isn’t linked to your account, name or phone number. We never record names, phone numbers, contacts, locations, what you type, or your screen. Because these records can’t be traced back to you, we can’t pick out or delete one person’s records; they’re deleted automatically within two years.</li>
+      <li><strong>Website visits.</strong> Our website counts visits: which pages are viewed, roughly which country a visit comes from, which site sent you (for example TikTok), and which links are clicked. It uses no cookies and stores nothing on your device, and we can’t tell who you are from it. These records are deleted automatically within two years.</li>
       <li><strong>Messages you send us.</strong> If you email us or use the Report button (which opens an email), we keep that email and your address so we can reply and act on it.</li>
       <li><strong>Waitlist email.</strong> If you join the waitlist on our website, we store your email address and the date. We use it once, to tell you when NeverMiss launches (or, if you signed up for Android, when it comes to Android), then delete it. We never share or sell it. Reply to that email or write to us to be removed sooner.</li>
     </ul>
@@ -73,7 +83,7 @@
       <li>We don’t sell or rent your information.</li>
       <li>We don’t show ads or use advertising or tracking tools.</li>
       <li>We don’t record your screen, what you type, or anything that identifies you in our app analytics.</li>
-      <li>We don’t use cookies in the app.</li>
+      <li>We don’t use cookies, in the app or on our website.</li>
       <li>We don’t send marketing messages.</li>
       <li>We don’t make automated decisions about you that have legal or similarly significant effects.</li>
     </ul>
@@ -82,7 +92,7 @@
     <p>We share information only in these cases:</p>
     <ul>
       <li><strong>The person you alert or invite.</strong> They see your name (or their saved name for you), your phone number, and your location when it’s included.</li>
-      <li><strong>Service providers.</strong> Supabase stores our database and runs our servers. Twilio sends your sign-in code by SMS, so it receives your phone number. Apple delivers notifications. PostHog (EU servers, in Germany) receives the anonymous app-use records. They may use your information only to provide their service to us.</li>
+      <li><strong>Service providers.</strong> Supabase stores our database and runs our servers. Twilio sends your sign-in code by SMS, so it receives your phone number. Apple delivers notifications. PostHog (EU servers, in Germany) receives the anonymous app-use records and website visit counts. They may use your information only to provide their service to us.</li>
       <li><strong>Legal requirements and safety.</strong> We may disclose information when the law requires it, or when we believe in good faith that it’s needed to protect someone’s safety or to stop fraud or abuse.</li>
       <li><strong>Professional advisers.</strong> Lawyers or accountants, when they need it to advise us, under a duty of confidentiality.</li>
       <li><strong>A change of ownership.</strong> If NeverMiss is sold or transferred, your information may pass to the new owner, who must follow this policy. We’ll tell you before that happens.</li>
