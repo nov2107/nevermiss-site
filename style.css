@@ -242,6 +242,9 @@ footer {
 }
 footer a { color: var(--color-text-secondary); }
 footer span { margin-inline-end: auto; }
+footer .footer__social { margin: 0; display: inline-flex; gap: 4px; }
+footer .footer__social a { display: inline-flex; padding: 2px; color: var(--color-text-secondary); }
+footer .footer__social a:hover { color: var(--color-text); }
 
 @media (max-width: 480px) {
   main { padding-top: 28px; }
