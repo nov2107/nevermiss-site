@@ -46,7 +46,7 @@ body {
 }
 .skip-link::selection { background: var(--color-text); color: var(--color-on-accent); }
 
-:focus-visible { top: 12px; }
+.skip-link:focus-visible { top: 12px; }
 
 ::selection { background: var(--color-text); color: var(--color-on-accent); }
 
@@ -125,7 +125,7 @@ h2 {
 h2:first-child { margin-top: 0; }
 
 p { margin: 0 0 0.9em; }
-ul { margin: 0 0 0.9em; padding-inline-start: 1.25em; }
+ul, ol { margin: 0 0 0.9em; padding-inline-start: 1.25em; }
 li { margin-bottom: 0.45em; }
 li::marker { color: var(--color-text-secondary); }
 
@@ -281,7 +281,7 @@ footer .footer__social a:hover { color: var(--color-text); }
 }
 .site-header--sticky[data-scrolled] { box-shadow: 0 1px 0 var(--color-separator); }
 .site-header__inner {
-  max-width: calc(880px + 2 * var(--space-gutter));
+  max-width: calc(1040px + 2 * var(--space-gutter));
   margin: 0 auto;
   padding: 10px var(--space-gutter);
   display: flex;
@@ -300,8 +300,8 @@ footer .footer__social a:hover { color: var(--color-text); }
 }
 
 /* ---------- Layout ---------- */
-.landing main { max-width: calc(880px + 2 * var(--space-gutter)); padding-top: 0; }
-.section { padding-top: 64px; }
+.landing main { max-width: calc(1040px + 2 * var(--space-gutter)); padding-top: 0; }
+.section { padding-top: 80px; }
 .section__title {
   font-size: 1.75rem;
   line-height: 1.2;
@@ -310,137 +310,6 @@ footer .footer__social a:hover { color: var(--color-text); }
   margin: 0 4px 16px;
 }
 .section__intro { color: var(--color-text-secondary); margin: -4px 4px 16px; max-width: 56ch; }
-
-/* ---------- Hero: centred text, three phones below ---------- */
-.landing { overflow-x: clip; } /* the tilted side phones overhang on small screens */
-.hero { text-align: center; padding-top: 56px; }
-.hero h1 {
-  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  max-width: 16ch;
-  margin-inline: auto;
-}
-.lede {
-  font-size: 1.1875rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-  max-width: 44ch;
-  margin: 20px auto 28px;
-}
-.hero .waitlist { margin-inline: auto; text-align: start; }
-
-/* Left: you tap. Middle: their locked phone rings. Right: what they see when they open it.
-   The bottom fades into the page, as if the phones continue below. */
-.hero__stage {
-  display: flex;
-  justify-content: center;
-  margin-top: 48px;
-  height: 520px;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
-}
-.hero__phone {
-  display: block;
-  height: auto;
-  border: 8px solid var(--color-text);
-  border-radius: 44px;
-  background: var(--color-text);
-  box-shadow: 0 24px 48px -16px rgb(10 10 10 / 0.28);
-  align-self: flex-start;
-}
-.hero__phone--side { width: 230px; margin-top: 70px; }
-.hero__phone--side:first-child { margin-inline-end: -40px; rotate: -4deg; }
-.hero__phone--side:last-child { margin-inline-start: -40px; rotate: 4deg; }
-
-/* The middle phone is drawn here, not a picture: a light lock screen on Silent
-   with the NeverMiss alarm banner as iOS shows it. */
-.lock {
-  position: relative;
-  z-index: 1;
-  width: 280px;
-  aspect-ratio: 700 / 1522;
-  background: linear-gradient(180deg, #E9E7F2 0%, #F6F3EE 55%, #EDE7DF 100%);
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-}
-.lock__silent {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #CB2D19;
-  background: rgb(203 45 25 / 0.1);
-  padding: 4px 10px 4px 8px;
-  border-radius: 999px;
-}
-.lock__bell { /* bell with a slash */
-  width: 10px; height: 10px;
-  border: 2px solid currentColor;
-  border-bottom-width: 0;
-  border-radius: 6px 6px 1px 1px;
-  position: relative;
-}
-.lock__bell::after {
-  content: ""; position: absolute; left: -4px; top: 3px;
-  width: 16px; height: 2px; background: currentColor; rotate: -45deg;
-}
-.lock__date { margin-top: 28px; font-size: 1rem; font-weight: 600; color: rgb(10 10 10 / 0.6); }
-.lock__time {
-  font-size: 4.75rem;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: rgb(10 10 10 / 0.82);
-  font-variant-numeric: tabular-nums;
-}
-/* Black pill, red clock, red title: the real NeverMiss alarm. It stays black on any wallpaper. */
-.lock__alarm {
-  margin-top: 28px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 8px 8px 10px;
-  border-radius: 30px;
-  background: #000;
-  text-align: start;
-  box-shadow: 0 0 0 1px #2C2C2E, 0 16px 32px -10px rgb(203 45 25 / 0.45);
-}
-.lock__icon { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E8402A; position: relative; }
-.lock__icon::before, .lock__icon::after {
-  content: ""; position: absolute; left: 16px; top: 8px;
-  width: 2.5px; height: 10px; background: #000; border-radius: 2px;
-}
-.lock__icon::after { top: 16px; width: 8px; height: 2.5px; }
-.lock__words { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
-.lock__words small { font-size: 0.75rem; color: rgb(232 64 42 / 0.7); }
-.lock__words strong { font-size: 0.9375rem; font-weight: 600; color: #FF5A45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lock__close { flex: none; width: 32px; height: 32px; border-radius: 50%; position: relative; background: #2C2C2E; }
-.lock__close::before, .lock__close::after {
-  content: ""; position: absolute; left: 9px; top: 15px; width: 14px; height: 2px;
-  background: #FFF; rotate: 45deg; border-radius: 1px;
-}
-.lock__close::after { rotate: -45deg; }
-
-@media (max-width: 640px) {
-  .hero { padding-top: 36px; }
-  .hero__stage { height: 420px; margin-top: 36px; }
-  .hero__phone--side { width: 180px; }
-  .hero__phone--side:first-child { margin-inline-end: -90px; }
-  .hero__phone--side:last-child { margin-inline-start: -90px; }
-  .lock { width: 240px; padding-inline: 8px; }
-  .lock__time { font-size: 4rem; }
-  .lock__words small { display: none; }
-  .lock__words strong { font-size: 0.875rem; overflow: visible; }
-  .lock__icon { width: 30px; height: 30px; }
-  .lock__icon::before, .lock__icon::after { left: 14px; }
-}
 
 /* ---------- Waitlist form ---------- */
 .waitlist { max-width: 480px; scroll-margin-top: 96px; } /* clear of the sticky header */
@@ -497,57 +366,6 @@ footer .footer__social a:hover { color: var(--color-text); }
   .waitlist__note { margin-left: 4px; }
 }
 
-/* ---------- How it works ---------- */
-/* Real app screenshots, so the page shows the product instead of describing it. */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
-}
-.step { margin: 0; display: grid; align-content: start; gap: 16px; }
-/* Each screenshot sits in the same phone outline as the hero picture, scaled down. */
-.step__shot {
-  display: block;
-  width: 100%;
-  max-width: 230px;
-  height: auto;
-  border: 6px solid var(--color-text);
-  border-radius: 30px;
-  background: var(--color-text);
-  box-shadow: 0 14px 28px -12px rgb(10 10 10 / 0.25);
-}
-.step__text { display: grid; gap: 4px; padding: 0 4px; }
-.step h3 { font-size: 1.0625rem; line-height: 1.3; font-weight: 600; margin: 0; }
-.step__number {
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-  margin-inline-end: 8px;
-}
-.step p { margin: 0; color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.5; }
-
-/* Phones: one big, readable phone per step, swiped sideways. The next one
-   peeks in from the right so it's clear there's more. */
-@media (max-width: 640px) {
-  .steps {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--space-gutter);
-    margin-inline: calc(-1 * var(--space-gutter));
-    padding: 4px var(--space-gutter) 24px;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .steps::-webkit-scrollbar { display: none; }
-  .step { flex: 0 0 74%; scroll-snap-align: start; gap: 14px; }
-  .step__shot { max-width: none; border-width: 7px; border-radius: 40px; }
-}
-
-
 /* ---------- Questions: plain list with hairlines, no card ---------- */
 .questions { border-top: 1px solid #D4D4DA; }
 .questions details { border-bottom: 1px solid #D4D4DA; }
@@ -583,39 +401,11 @@ footer .footer__social a:hover { color: var(--color-text); }
 .questions details p { margin: -4px 4px 20px; max-width: 62ch; color: var(--color-text-secondary); }
 
 
-/* ---------- Notice + closing ---------- */
-.notice { margin-bottom: 0; }
-.closing { padding-bottom: 32px; }
-.closing__card { padding: 32px; display: grid; gap: 12px; }
-.closing__card h2 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
-.closing__card > p { color: var(--color-text-secondary); margin: 0 0 8px; max-width: 48ch; }
-
-.landing footer { max-width: calc(880px + 2 * var(--space-gutter)); }
+.landing footer { max-width: calc(1040px + 2 * var(--space-gutter)); }
 
 @media (max-width: 480px) {
-  .section { padding-top: 44px; }
-  .closing__card { padding: 24px 20px; }
+  .section { padding-top: 48px; }
 }
-
-/* ---------- App Store badge (launch, replaces the waitlist) ---------- */
-.get-app { display: grid; justify-items: start; gap: 12px; }
-.get-app__badge { display: inline-block; border-radius: 12px; }
-.get-app__badge img { display: block; width: 180px; height: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  .get-app__badge { transition: scale 150ms ease-out; }
-  .get-app__badge:active { scale: 0.96; }
-}
-.get-app__note { margin: 0; font-size: 0.9375rem; color: var(--color-text-secondary); }
-.closing__card .get-app__badge { margin-top: 8px; }
-.hero .get-app { justify-items: center; }
-
-/* ---------- Rules: three short lines ---------- */
-.rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.rules-list li { padding: 0 4px; color: var(--color-text-secondary); max-width: 52ch; }
-.rules-list strong { color: var(--color-text); font-weight: 600; }
-
-/* The emergency-service line: small, but always there. */
-.notice-line { margin: 40px 4px 0; font-size: 0.875rem; color: var(--color-text-secondary); max-width: 52ch; }
 
 /* ======================================================================
    Support, Privacy, Terms: same header, title and question styles as the
@@ -637,12 +427,167 @@ footer .footer__social a:hover { color: var(--color-text); }
   .page-section { margin-top: 44px; }
 }
 
-/* ---------- Android sign-up ---------- */
-.android-link { margin: 12px 0 0; font-size: 0.9375rem; }
-.android-link a { color: var(--color-text-secondary); text-underline-offset: 3px; }
-.android-link a:hover { color: var(--color-text); }
 .questions .waitlist--android { margin: -8px 4px 24px; }
 /* The FAQ's paragraph margins would otherwise land on the form's note. */
 .questions .waitlist--android .waitlist__note { margin: 8px 0 0 20px; max-width: none; }
 .questions .waitlist--android.is-done .waitlist__note { margin: 0; color: var(--color-text); }
 @media (max-width: 480px) { .questions .waitlist--android .waitlist__note { margin-left: 4px; } }
+
+/* ======================================================================
+   Landing page sections (December 2026). Black, white and one flat lilac.
+   ====================================================================== */
+:root { --color-lilac: #C7B8FF; } /* Color.lilac: ink on top is 11:1 */
+
+/* A real app screen in a plain black phone outline. */
+.phone {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 5px solid var(--color-text);
+  border-radius: 13% / 6%;
+  background: var(--color-text);
+}
+
+/* ---------- Hero: what you do, and what happens on their phone ---------- */
+.landing .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 56px;
+  align-items: center;
+  padding-top: 40px;
+}
+.landing .hero h1 {
+  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.lede { font-size: 1.1875rem; line-height: 1.45; max-width: 40ch; margin: 16px 0 24px; }
+.get-app { display: grid; justify-items: start; gap: 12px; }
+.get-app__badge { display: inline-block; border-radius: 12px; }
+.get-app__badge img { display: block; width: 180px; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .get-app__badge { transition: scale 150ms ease-out; }
+  .get-app__badge:active { scale: 0.96; }
+}
+.get-app__note { margin: 0; font-size: 0.9375rem; line-height: 1.45; }
+.get-app__note strong { color: var(--color-text); font-weight: 600; }
+.android-link { margin: 0; font-size: 0.9375rem; }
+.android-link a { color: var(--color-text-secondary); text-underline-offset: 3px; }
+.android-link a:hover { color: var(--color-text); }
+
+.qr { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .qr { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+  .qr img { padding: 8px; box-sizing: content-box; background: var(--color-bg-card); border-radius: 12px; }
+  .qr p { margin: 0; max-width: 18ch; font-size: 0.9375rem; line-height: 1.4; }
+}
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pair figure { margin: 0; }
+.pair figcaption { font-weight: 600; text-align: center; margin-bottom: 12px; }
+
+@media (max-width: 820px) {
+  .landing .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 20px; text-align: center; }
+  .lede { font-size: 1.0625rem; margin: 12px auto 18px; }
+  .get-app { justify-items: center; gap: 10px; }
+  .pair { gap: 14px; width: 100%; max-width: 440px; margin-inline: auto; }
+  .pair figcaption { margin-bottom: 8px; }
+}
+
+/* Android visitors can't use the App Store: their button is the email list. */
+.is-android .site-header .button--small { display: none; }
+.is-android .hero .android-link { order: -1; }
+.is-android .hero .android-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  background: var(--color-accent-solid);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- Panels: one black, one lilac, always flat ---------- */
+.panel { border-radius: 28px; padding: 48px; }
+.panel h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+.panel--ink { background: var(--color-text); color: var(--color-on-accent); }
+.panel--ink ::selection { background: var(--color-lilac); color: var(--color-text); }
+.panel--ink :focus-visible { outline-color: var(--color-lilac); }
+.panel--lilac { background: var(--color-lilac); }
+
+.proof { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: center; }
+.proof__small { font-size: 0.875rem; color: #B8B8BE; margin: 0; max-width: 40ch; }
+.proof__video { position: relative; }
+.proof__video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #1C1C1E; }
+.proof__play {
+  position: absolute;
+  inset-inline: 20px;
+  bottom: 20px;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-lilac);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.proof__play[hidden] { display: none; }
+
+.both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 56px; align-items: center; }
+.both__steps { margin: 0; padding-inline-start: 1.3em; }
+.both__steps li { margin-bottom: 12px; padding-inline-start: 4px; }
+.both__steps li::marker { color: var(--color-text); font-weight: 600; }
+.both__label { font-weight: 600; margin-bottom: 8px; }
+.bubble { background: var(--color-bg-card); border-radius: 20px; padding: 16px 20px; margin-bottom: 12px; }
+.bubble span { text-decoration: underline; text-underline-offset: 3px; }
+.both .button { width: 100%; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.both__status { margin: 8px 0 0; font-size: 0.9375rem; }
+.both__status:empty { display: none; }
+
+/* ---------- What happens ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.step { margin: 0; }
+/* The part of the real screen the step talks about. */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.22;
+  object-fit: cover;
+  object-position: top;
+  border: 5px solid var(--color-text);
+  border-radius: 32px;
+  margin-bottom: 20px;
+}
+.shot--middle { object-position: 50% 42%; }
+.step h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 600; margin: 0 0 4px; }
+.step p { margin: 0; color: var(--color-text-secondary); max-width: 30ch; }
+
+/* ---------- Rules ---------- */
+.rules-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.rules-list li { margin: 0; padding: 0 4px; color: var(--color-text-secondary); }
+.rules-list strong { display: block; color: var(--color-text); font-weight: 600; }
+.notice-line { margin: 28px 4px 0; font-size: 0.9375rem; font-weight: 600; max-width: 52ch; }
+
+.closing { padding-bottom: 32px; }
+.closing__panel p { margin-bottom: 24px; max-width: 44ch; }
+
+@media (max-width: 820px) {
+  .panel { padding: 32px 24px; border-radius: 24px; }
+  .proof, .both { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .proof__video { max-width: 300px; width: 100%; margin-inline: auto; }
+  /* Each step is a row, so all three can be read without swiping. */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .step { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .shot { margin: 0; border-width: 4px; border-radius: 22px; }
+  .rules-list { grid-template-columns: 1fr; gap: 16px; }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeverMiss: reach your people, even on silent</title>
+  <title>NeverMiss: make their iPhone ring, even on silent</title>
   <meta name="description" content="When you need someone, NeverMiss rings their iPhone like an alarm, even on silent or Do Not Disturb. Only the few people you choose can do it. Free on iPhone.">
   <link rel="canonical" href="https://nevermissalerts.com/">
   <script type="application/ld+json">
@@ -12,14 +12,15 @@
   <meta name="theme-color" content="#F2F2F7">
   <meta name="apple-itunes-app" content="app-id=6814851399">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NeverMiss: reach your people, even on silent">
-  <meta property="og:description" content="One tap rings their iPhone like an alarm, even on silent. Only for the few people you choose. Free on iPhone.">
+  <meta property="og:title" content="NeverMiss: make their iPhone ring, even on silent">
+  <meta property="og:description" content="When you really need someone, one tap rings their iPhone like an alarm. Free. You both need the app.">
   <meta property="og:url" content="https://nevermissalerts.com/">
-  <meta property="og:image" content="https://nevermissalerts.com/img/og.png">
+  <meta property="og:image" content="https://nevermissalerts.com/img/og-2.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
+  <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');</script>
   <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_peXSXQvTBxrzciv7vVqHLkNRiBFkf3FQihYGoxMPf6L3', {
@@ -44,67 +45,101 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </nav>
-    <a class="button button--small" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8"><span>Get <span class="hide-narrow">the </span>app</span></a>
+    <a class="button button--small" data-attr="appstore-header" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8"><span>Get <span class="hide-narrow">the </span>app</span></a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">When you need someone, their phone rings. Even on&nbsp;silent</h1>
-    <p class="lede">One tap rings their iPhone like an alarm, with your name and where you are. Only the few people you choose can do&nbsp;it.</p>
-    <div class="get-app" id="get">
-      <a class="get-app__badge" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
-        <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
-      </a>
-      <p class="get-app__note">Free. No ads. For iPhone with iOS 26 or later.</p>
-    </div>
-    <p class="android-link"><a href="#android" data-open-android>On Android? Get an email when it’s ready</a></p>
-
-    <div class="hero__stage" role="img" aria-label="Three iPhones. Left: you tap I need you. Middle: their locked phone, on silent, rings with a NeverMiss alarm: Mom needs you. Right: when they open it, they see where you are and can answer On my way.">
-      <img class="hero__phone hero__phone--side" src="img/step-home.jpg?v=2" width="700" height="1522" alt="">
-      <div class="hero__phone lock">
-        <div class="lock__silent"><span class="lock__bell"></span>Silent mode</div>
-        <div class="lock__date">Tuesday 14 March</div>
-        <div class="lock__time">23:47</div>
-        <div class="lock__alarm">
-          <span class="lock__icon"></span>
-          <span class="lock__words"><small>NeverMiss</small><strong>Mom needs you</strong></span>
-          <span class="lock__close"></span>
-        </div>
+    <div class="hero__text">
+      <h1 id="hero-title">Make their iPhone ring, even on&nbsp;silent.</h1>
+      <p class="lede">When you really need someone, tap “I need you”. Their phone rings like an alarm, with your name and where you&nbsp;are.</p>
+      <div class="get-app" id="get">
+        <a class="get-app__badge" data-attr="appstore-hero" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
+          <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+        </a>
+        <p class="get-app__note"><strong>Free. You both need the&nbsp;app.</strong><br>iPhone 11 or newer, with iOS&nbsp;26.</p>
+        <p class="android-link"><a href="#android" data-open-android>On Android? Get an email when it’s ready</a></p>
       </div>
-      <img class="hero__phone hero__phone--side" src="img/alert-screen.jpg?v=4" width="700" height="1522" alt="">
+      <div class="qr">
+        <img src="img/app-store-qr.svg" width="88" height="88" alt="QR code that opens NeverMiss in the App Store">
+        <p>On a computer? Point your iPhone camera here.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <figcaption>You tap</figcaption>
+        <img class="phone" src="img/step-home.jpg?v=2" width="700" height="1522" alt="NeverMiss on your iPhone: your people Mom, Dad and Noa, and a red I need you button.">
+      </figure>
+      <figure>
+        <figcaption>Their phone rings</figcaption>
+        <img class="phone" src="img/alarm-screen.jpg" width="700" height="1522" alt="Their locked iPhone, ringing like an alarm: Mom needs you now, with a red Open Alert button.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proof-title">
+    <div class="panel panel--ink proof">
+      <div class="proof__text">
+        <h2 id="proof-title">Silent on. Do&nbsp;Not&nbsp;Disturb on. It&nbsp;still&nbsp;rings.</h2>
+        <p>Watch a real iPhone get an alert. 12 seconds, sound on.</p>
+        <p class="proof__small">The camera didn’t record the ring, so the sound is from another real alert.</p>
+      </div>
+      <div class="proof__video">
+        <video id="proof-video" src="img/silent-test.mp4" poster="img/silent-test-poster.jpg" width="720" height="1280" preload="none" playsinline
+               aria-label="A hand turns on Silent and Do Not Disturb, puts the iPhone face down, and it rings. The screen says: Noj needs you now."></video>
+        <button class="proof__play" type="button" data-play data-attr="play-video">Play with sound</button>
+      </div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="how-title">
-    <h2 class="section__title" id="how-title">How it works</h2>
-    <p class="section__intro">Phones live on silent: in meetings, at the gym, at the cinema. So the one call that really matters is the one that gets missed.</p>
+    <h2 class="section__title" id="how-title">What happens when you tap</h2>
     <ol class="steps">
       <li class="step">
-        <img class="step__shot" src="img/step-home.jpg?v=2" width="700" height="1522" loading="lazy"
-             alt="Home screen: your people Mom, Dad and Noa, recent alerts, and a red I need you button.">
-        <div class="step__text">
-          <h3><span class="step__number">1</span>Tap “I need you”</h3>
-          <p>One button, nothing to type.</p>
-        </div>
-      </li>
-      <li class="step">
-        <img class="step__shot" src="img/step-send.jpg?v=2" width="700" height="1522" loading="lazy"
+        <img class="shot" src="img/step-send.jpg?v=2" width="700" height="1522" loading="lazy"
              alt="Who do you need? A list of your people: Mom, Dad and Noa.">
         <div class="step__text">
-          <h3><span class="step__number">2</span>Pick who</h3>
-          <p>Only people who accepted you. Your location goes with it.</p>
+          <h3>You pick who you need</h3>
+          <p>There’s nothing to type.</p>
         </div>
       </li>
       <li class="step">
-        <img class="step__shot" src="img/step-alert-sent.jpg?v=2" width="700" height="1522" loading="lazy"
+        <img class="shot" src="img/alert-screen.jpg?v=4" width="700" height="1522" loading="lazy"
+             alt="What they see: Mom needs you now, a map with her location, and buttons for On my way, Call you in 5 and Call back.">
+        <div class="step__text">
+          <h3>They see it’s you, and where</h3>
+          <p>They can call you back or answer “On my way”.</p>
+        </div>
+      </li>
+      <li class="step">
+        <img class="shot shot--middle" src="img/step-alert-sent.jpg?v=2" width="700" height="1522" loading="lazy"
              alt="Alert sent screen: Mom, your alert is on their phone now.">
         <div class="step__text">
-          <h3><span class="step__number">3</span>Their phone rings like an alarm</h3>
-          <p>Even on silent. You see when they’ve heard it, and they can answer “On my way”.</p>
+          <h3>You see it got there</h3>
+          <p>Then you see when they’ve heard the alarm.</p>
         </div>
       </li>
     </ol>
+  </section>
+
+  <section class="section" aria-labelledby="pair-title">
+    <div class="panel panel--lilac both">
+      <div>
+        <h2 id="pair-title">It only works if they have it&nbsp;too</h2>
+        <ol class="both__steps">
+          <li><strong>You both get the app.</strong> Each of you signs in with your own phone number.</li>
+          <li><strong>You add them, they accept.</strong> You need each other’s number in your contacts.</li>
+          <li><strong>They allow alarms.</strong> That’s what lets it ring on silent.</li>
+        </ol>
+      </div>
+      <div class="both__send">
+        <p class="both__label">Send this to your person</p>
+        <p class="bubble" id="invite-text">Can we both get NeverMiss? If I ever really need you, your phone rings even when it’s on silent. It’s free: <span>nevermissalerts.com</span></p>
+        <button class="button" type="button" data-share data-attr="share-invite">Send it</button>
+        <p class="both__status" data-share-status role="status"></p>
+      </div>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="trust-title">
@@ -112,16 +147,26 @@
     <ul class="rules-list">
       <li><strong>They say yes first.</strong> You can only alert someone who accepted you.</li>
       <li><strong>No message box.</strong> It can’t be used for “call me back”.</li>
-      <li><strong>Leave or block anyone</strong>, any time, with one tap.</li>
+      <li><strong>There’s a limit.</strong> One alert a minute to the same person, and 10 in an hour.</li>
+      <li><strong>They can stop it.</strong> Anyone can leave or block you, any time.</li>
     </ul>
+    <p class="notice-line">NeverMiss is not an emergency service. In an emergency, call your local emergency number first.</p>
   </section>
 
   <section class="section" aria-labelledby="faq-title">
     <h2 class="section__title" id="faq-title">Questions</h2>
     <div class="questions">
       <details>
+        <summary>Does the other person need the app?</summary>
+        <p>Yes. You both need NeverMiss on an iPhone, and you both need each other’s number in your contacts. You add them, they accept, and then you can alert each other.</p>
+      </details>
+      <details>
+        <summary>Can I try it on my own?</summary>
+        <p>Yes. A practice run rings your own phone, so you can hear it on silent. Nobody else is alerted.</p>
+      </details>
+      <details>
         <summary>Doesn’t my iPhone already do this?</summary>
-        <p>Partly. iPhone’s Emergency Bypass makes a person’s calls and texts ring through silent. But it’s every call, including the ones that can wait, which makes it hard to leave on. And the person calling can’t tell if it’s on. NeverMiss only rings when someone taps “I need you”, so you can leave it on for the people who matter. They see where you are, and you know when they’ve heard it.</p>
+        <p>Partly. iPhone’s Emergency Bypass makes a person’s calls and texts ring through silent. But it’s every call, including the ones that can wait, which makes it hard to leave on. And the person calling can’t tell if it’s on. NeverMiss only rings when someone taps “I need you”, so you can leave it on for the people who matter. They see where you are, and you know when they’ve heard it. <a href="ring-on-silent.html">How to set up Emergency Bypass</a></p>
       </details>
       <details>
         <summary>Is it free?</summary>
@@ -144,6 +189,10 @@
         </form>
       </details>
       <details>
+        <summary>What if their phone is off or has no internet?</summary>
+        <p>Then it can’t ring. NeverMiss needs their phone to be on and online. If nobody answers, call them or alert someone else.</p>
+      </details>
+      <details>
         <summary>Who sees my location?</summary>
         <p>Only the person you alert, and only if you’ve allowed location. It’s sent with the alert and never collected at any other time. <a href="privacy.html">Privacy policy</a></p>
       </details>
@@ -154,21 +203,20 @@
     </div>
   </section>
 
-  <p class="notice-line">NeverMiss is not an emergency service. In an emergency, call your local emergency number first.</p>
-
   <section class="section closing" aria-labelledby="closing-title">
-    <div class="card closing__card">
-      <h2 id="closing-title">Get NeverMiss</h2>
-      <p>Free on iPhone. Add your people today, before the day you need them.</p>
-      <a class="get-app__badge" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
-        <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
-      </a>
+    <div class="panel panel--ink closing__panel">
+      <h2 id="closing-title">Set it up before you need&nbsp;it</h2>
+      <p>Get the app, do a practice run on your own phone, then add your people.</p>
+      <a class="get-app__badge" data-attr="appstore-closing" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
+          <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+        </a>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© 2026 NeverMiss</span>
+  <a href="ring-on-silent.html">Ring on silent guide</a>
   <a href="support.html">Support</a>
   <a href="privacy.html">Privacy Policy</a>
   <a href="terms.html">Terms of Use</a>
@@ -276,6 +324,32 @@
     link.addEventListener('click', (event) => { event.preventDefault(); openAndroid(); });
   });
   if (location.hash === '#android') openAndroid();
+
+  // The filmed alert: one button starts it with sound, then the normal controls take over.
+  const video = document.getElementById('proof-video');
+  const play = document.querySelector('[data-play]');
+  play.addEventListener('click', () => {
+    play.hidden = true;
+    video.controls = true;
+    video.play();
+    video.focus();
+  });
+
+  // "Send it": the phone's own share sheet, or copy where there isn't one.
+  const shareStatus = document.querySelector('[data-share-status]');
+  document.querySelector('[data-share]').addEventListener('click', async () => {
+    const text = document.getElementById('invite-text').textContent.replace('nevermissalerts.com', 'https://nevermissalerts.com/?ref=friend');
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; }
+      catch (error) { if (error.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      shareStatus.textContent = 'Copied. Now paste it in a message to them.';
+    } catch {
+      shareStatus.textContent = 'Couldn’t copy it. Press and hold the message above to copy it yourself.';
+    }
+  });
 
   // Hairline under the header only once the page has scrolled under it.
   const header = document.querySelector('[data-header]');
