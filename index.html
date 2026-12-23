@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');</script>
   <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -58,7 +58,7 @@
         <a class="get-app__badge" data-attr="appstore-hero" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
           <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
         </a>
-        <p class="get-app__note"><strong>Free. You both need the&nbsp;app.</strong><br>iPhone 11 or newer, with iOS&nbsp;26.</p>
+        <p class="get-app__note"><strong>Free. You both need the&nbsp;app.</strong><br>They have to accept you first.<br>iPhone 11 or newer, iOS&nbsp;26.</p>
         <p class="android-link"><a href="#android" data-open-android>On Android? Get an email when it’s ready</a></p>
       </div>
       <div class="qr">
@@ -69,26 +69,37 @@
     <div class="pair">
       <figure>
         <figcaption>You tap</figcaption>
-        <img class="phone" src="img/step-home.jpg?v=2" width="700" height="1522" alt="NeverMiss on your iPhone: your people Mom, Dad and Noa, and a red I need you button.">
+        <img class="phone" src="img/step-home.jpg?v=2" width="700" height="1522" alt="Alex’s iPhone: the people Alex can reach: Mom, Dad and Noa, and a red I need you button.">
       </figure>
       <figure>
-        <figcaption>Their phone rings</figcaption>
-        <img class="phone" src="img/alarm-screen.jpg" width="700" height="1522" alt="Their locked iPhone, ringing like an alarm: Mom needs you now, with a red Open Alert button.">
+        <figcaption>Theirs rings</figcaption>
+        <img class="phone" src="img/alarm-screen.jpg" width="700" height="1522" alt="Mom’s locked iPhone, ringing like an alarm: Alex needs you now, with a red Open Alert button.">
       </figure>
     </div>
+  </section>
+
+  <section class="section moments" aria-label="When you’d use it">
+    <p>You’re locked out. The car broke down. You need a ride home, now.</p>
+    <p>And they’re in a meeting, at the gym or asleep, with their phone on silent.</p>
   </section>
 
   <section class="section" aria-labelledby="proof-title">
     <div class="panel panel--ink proof">
       <div class="proof__text">
         <h2 id="proof-title">Silent on. Do&nbsp;Not&nbsp;Disturb on. It&nbsp;still&nbsp;rings.</h2>
-        <p>Watch a real iPhone get an alert. 12 seconds, sound on.</p>
-        <p class="proof__small">The camera didn’t record the ring, so the sound is from another real alert.</p>
+        <p>Watch it happen on a real iPhone, in 12 seconds.</p>
+        <p class="proof__try"><strong>Then try it alone.</strong> A practice run in the app rings your own phone, and nobody else is alerted.</p>
+        <a class="get-app__badge" data-attr="appstore-proof" href="https://apps.apple.com/app/apple-store/id6814851399?pt=129166974&amp;ct=Website&amp;mt=8">
+          <img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store">
+        </a>
       </div>
       <div class="proof__video">
+        <div class="proof__frame">
         <video id="proof-video" src="img/silent-test.mp4" poster="img/silent-test-poster.jpg" width="720" height="1280" preload="none" playsinline
                aria-label="A hand turns on Silent and Do Not Disturb, puts the iPhone face down, and it rings. The screen says: Noj needs you now."></video>
         <button class="proof__play" type="button" data-play data-attr="play-video">Play with sound</button>
+        </div>
+        <p class="proof__small">The camera didn’t record the ring, so the sound is from another real alert.</p>
       </div>
     </div>
   </section>
@@ -105,8 +116,8 @@
         </div>
       </li>
       <li class="step">
-        <img class="shot" src="img/alert-screen.jpg?v=4" width="700" height="1522" loading="lazy"
-             alt="What they see: Mom needs you now, a map with her location, and buttons for On my way, Call you in 5 and Call back.">
+        <img class="shot" src="img/alert-alex.jpg" width="700" height="1522" loading="lazy"
+             alt="What Mom sees: Alex needs you now, a map with Alex’s location, and buttons for On my way, Call you in 5 and Call back.">
         <div class="step__text">
           <h3>They see it’s you, and where</h3>
           <p>They can call you back or answer “On my way”.</p>
@@ -117,7 +128,7 @@
              alt="Alert sent screen: Mom, your alert is on their phone now.">
         <div class="step__text">
           <h3>You see it got there</h3>
-          <p>Then you see when they’ve heard the alarm.</p>
+          <p>Then you see when they stop the alarm, open the alert or answer.</p>
         </div>
       </li>
     </ol>
@@ -143,10 +154,10 @@
   </section>
 
   <section class="section" aria-labelledby="trust-title">
-    <h2 class="section__title" id="trust-title">Only for real emergencies</h2>
+    <h2 class="section__title" id="trust-title">For when it really can’t wait</h2>
     <ul class="rules-list">
       <li><strong>They say yes first.</strong> You can only alert someone who accepted you.</li>
-      <li><strong>No message box.</strong> It can’t be used for “call me back”.</li>
+      <li><strong>Nothing to type.</strong> An alert only says you need them, so everyday messages stay in your chats.</li>
       <li><strong>There’s a limit.</strong> One alert a minute to the same person, and 10 in an hour.</li>
       <li><strong>They can stop it.</strong> Anyone can leave or block you, any time.</li>
     </ul>
@@ -157,16 +168,12 @@
     <h2 class="section__title" id="faq-title">Questions</h2>
     <div class="questions">
       <details>
-        <summary>Does the other person need the app?</summary>
-        <p>Yes. You both need NeverMiss on an iPhone, and you both need each other’s number in your contacts. You add them, they accept, and then you can alert each other.</p>
-      </details>
-      <details>
         <summary>Can I try it on my own?</summary>
         <p>Yes. A practice run rings your own phone, so you can hear it on silent. Nobody else is alerted.</p>
       </details>
       <details>
         <summary>Doesn’t my iPhone already do this?</summary>
-        <p>Partly. iPhone’s Emergency Bypass makes a person’s calls and texts ring through silent. But it’s every call, including the ones that can wait, which makes it hard to leave on. And the person calling can’t tell if it’s on. NeverMiss only rings when someone taps “I need you”, so you can leave it on for the people who matter. They see where you are, and you know when they’ve heard it. <a href="ring-on-silent.html">How to set up Emergency Bypass</a></p>
+        <p>Partly. iPhone’s Emergency Bypass makes a person’s calls and texts ring through silent. But it’s every call, including the ones that can wait, which makes it hard to leave on. And the person calling can’t tell if it’s on. NeverMiss only rings when someone taps “I need you”, so you can leave it on for the people who matter. They see where you are, and you see when they stop the alarm or open the alert. <a href="ring-on-silent.html">How to set up Emergency Bypass</a></p>
       </details>
       <details>
         <summary>Is it free?</summary>
@@ -199,6 +206,10 @@
       <details>
         <summary>What if I send one by mistake?</summary>
         <p>Tap “Stop the alert” in the app. Their phone stops ringing, and they’re told straight away that you ended it.</p>
+      </details>
+      <details>
+        <summary>Who makes NeverMiss?</summary>
+        <p>An independent developer in Israel. Questions or problems? Write to <a href="mailto:info.nevermiss@gmail.com">info.nevermiss@gmail.com</a>.</p>
       </details>
     </div>
   </section>
