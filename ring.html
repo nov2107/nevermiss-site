@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Family link test (2026-12-29). Someone without the app rings Nov's iPhone
+       from here. The secret part of the link comes after the # and is NEVER
+       written in this file: this code is public. No analytics on this page
+       either, because analytics would record the full link. -->
+  <title>Ring Nov</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F2F2F7">
+  <meta property="og:title" content="Ring Nov, even on silent">
+  <meta property="og:description" content="Open this when it's urgent. Nothing rings until you tap the button.">
+  <meta property="og:image" content="https://nevermissalerts.com/img/apple-touch-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light; --page: #F2F2F7; --ink: #0A0A0A; --quiet: #5C5C5C; --red: #D63925; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      background: var(--page); color: var(--ink);
+      font: 1.0625rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .brand { display: flex; gap: 8px; align-items: center; justify-content: center; font-weight: 600; margin: 0; }
+    .brand img { border-radius: 7px; }
+    main { flex: 1; width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 28px 0; }
+    .say { display: grid; gap: 10px; }
+    h1 { margin: 0; font-size: 2.125rem; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    #sub, #foot { color: var(--quiet); }
+    #foot { font-size: 0.9375rem; }
+    button { font: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button:disabled { cursor: default; opacity: 0.6; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    #ring {
+      width: 232px; height: 232px; border-radius: 50%; padding: 24px;
+      background: var(--red); color: #fff; font-size: 1.75rem; line-height: 1.15; font-weight: 700;
+      box-shadow: 0 0 0 14px #d6392517; transition: transform 120ms ease-out;
+    }
+    #ring:active:not(:disabled) { transform: scale(0.96); }
+    form { width: 100%; background: #fff; border-radius: 24px; padding: 20px; display: grid; gap: 12px; text-align: start; }
+    label { font-weight: 600; }
+    input { width: 100%; height: 52px; border: 1.5px solid #85858b; border-radius: 14px; padding: 0 14px; font: inherit; color: var(--ink); background: #fff; }
+    .main { min-height: 52px; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; padding: 0 20px; }
+    .text { min-height: 44px; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 0 12px; }
+    #problem { color: #B3260F; font-size: 0.9375rem; }
+    @media (prefers-reduced-motion: reduce) { #ring { transition: none; } }
+  </style>
+</head>
+<body>
+  <p class="brand"><img src="img/icon-96.png" width="28" height="28" alt="">NeverMiss</p>
+  <main>
+    <div class="say" aria-live="polite">
+      <h1 id="head"></h1>
+      <p id="sub"></p>
+    </div>
+    <button id="ring" type="button" hidden></button>
+    <form id="form" hidden novalidate>
+      <label for="name" id="label"></label>
+      <input id="name" name="name" type="text" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="send">
+      <p id="problem" role="alert" hidden></p>
+      <button class="main" id="save" type="submit"></button>
+    </form>
+    <div>
+      <p id="foot"></p>
+      <button class="text" id="more" type="button" hidden></button>
+    </div>
+  </main>
+  <noscript>This page needs JavaScript to ring Nov. If it's urgent, call.</noscript>
+
+<script>
+(() => {
+  const SERVER = 'https://nolsftstnjvgbmjnlxcf.supabase.co/functions/v1/family-ring';
+  const CHECK_EVERY = 3000;            // ask "seen yet?" every 3 seconds
+  const LATE_AFTER = 2 * 60 * 1000;    // then say "hasn't seen it yet"
+  const KEEP_RING = 10 * 60 * 1000;    // reopening the page shows the last alert for this long
+
+  // The page follows the phone's language. In Hebrew nothing assumes whether
+  // Nov or the caller is a man or a woman. N() keeps names in the right place
+  // when Hebrew and English meet on one line.
+  const N = x => `\u2068${x}\u2069`;
+  const NOV = N('Nov');
+  const WORDS = {
+    en: {
+      title: 'Ring Nov',
+      need: `Need ${NOV} now?`, needSub: `This rings ${NOV}'s phone, even on silent.`,
+      ring: `Ring ${NOV}`, again: 'Ring again', sending: 'Sending…',
+      foot: 'For urgent things. Nothing rings until you tap.',
+      known: n => `${NOV} will see it's ${N(n)}.`, change: 'Change name',
+      sent: `Alert sent to ${NOV}`, sentSub: `Keep this page open. It will tell you when ${NOV} sees it.`,
+      as: n => `Sent as ${N(n)}`,
+      label: 'Who are you?', save: 'Send my name', keep: 'Save',
+      changeHead: 'Change your name', changeSub: `This won't ring ${NOV}'s phone.`,
+      empty: 'Type your name first.', nameFail: "Your name wasn't sent. Try again.",
+      late: `${NOV} hasn't seen it yet`, lateSub: t => `Alert sent at ${N(t)}. Ring again, or try calling.`,
+      saw: `${NOV} saw it`, sawNoName: `${NOV} can't see who you are yet.`, back: 'Need to ring again?',
+      dead: "This link doesn't work", deadSub: `Nobody was alerted. If it's urgent, call ${NOV}.`,
+      fail: "The alert wasn't sent", failSub: `${NOV} was not alerted. Try again, or call.`,
+      unsure: "We're not sure it was sent", unsureSub: `Check your internet and try again, or call ${NOV}.`,
+      many: 'Too many alerts in the last hour', manySub: `${NOV} was not alerted this time. Please call instead.`
+    },
+    he: {
+      title: 'לצלצל ל-Nov',
+      need: `צריכים את ${NOV} עכשיו?`, needSub: `הטלפון של ${NOV} יצלצל, גם במצב שקט.`,
+      ring: `לצלצל ל-${NOV}`, again: 'לצלצל שוב', sending: 'שליחה…',
+      foot: 'לדברים דחופים. שום דבר לא מצלצל לפני הלחיצה.',
+      known: n => `השם שיופיע אצל ${NOV}: ${N(n)}`, change: 'שינוי שם',
+      sent: `ההתראה נשלחה ל-${NOV}`, sentSub: 'כדאי להשאיר את הדף פתוח. הוא יתעדכן כשההתראה תיראה.',
+      as: n => `נשלח בשם ${N(n)}`,
+      label: 'מי מצלצל?', save: 'שליחת השם שלי', keep: 'שמירה',
+      changeHead: 'שינוי השם שלך', changeSub: `זה לא יצלצל אצל ${NOV}.`,
+      empty: 'קודם צריך לכתוב שם.', nameFail: 'השם לא נשלח. אפשר לנסות שוב.',
+      late: `עוד אין תגובה מ-${NOV}`, lateSub: t => `ההתראה נשלחה ב-${N(t)}. אפשר לצלצל שוב או להתקשר.`,
+      saw: `ההתראה נראתה אצל ${NOV}`, sawNoName: `עוד לא ברור ל-${NOV} מי צלצל.`, back: 'צריך לצלצל שוב?',
+      dead: 'הקישור הזה לא עובד', deadSub: `לא נשלחה התראה. אם זה דחוף, כדאי להתקשר ל-${NOV}.`,
+      fail: 'ההתראה לא נשלחה', failSub: `ההתראה לא הגיעה ל-${NOV}. אפשר לנסות שוב או להתקשר.`,
+      unsure: 'לא בטוח שההתראה נשלחה', unsureSub: `כדאי לבדוק את האינטרנט ולנסות שוב, או להתקשר ל-${NOV}.`,
+      many: 'יותר מדי התראות בשעה האחרונה', manySub: 'הפעם לא נשלחה התראה. עדיף להתקשר.'
+    }
+  };
+  const asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
+  const lang = /^(he|iw)\b/i.test(asked) ? 'he' : 'en';
+  const W = WORDS[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = W.title;
+
+  const $ = id => document.getElementById(id);
+  const token = location.hash.slice(1).toLowerCase();
+
+  // What this browser remembers. Private browsing may refuse; then the page
+  // still rings, it just asks for the name again next time.
+  const store = {
+    get(k) { try { return localStorage.getItem('nm-' + k); } catch { return null; } },
+    set(k, v) { try { v === null ? localStorage.removeItem('nm-' + k) : localStorage.setItem('nm-' + k, v); } catch {} }
+  };
+  let caller = store.get('caller');
+  if (!caller) {
+    caller = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    store.set('caller', caller);
+  }
+
+  // screen: ring | sent | saw | change | dead | fail | unsure | many
+  const s = { screen: 'ring', name: store.get('name'), busy: false, problem: null, ringId: null, at: 0, nameSent: false };
+
+  // Shows the current screen. The name box is only hidden or shown, never
+  // rebuilt, so an update can't wipe what someone is typing.
+  function draw() {
+    const late = s.screen === 'sent' && Date.now() - s.at >= LATE_AFTER;
+    const time = new Date(s.at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+    const [head, sub] = {
+      ring: [W.need, W.needSub],
+      sent: late ? [W.late, W.lateSub(time)] : [W.sent, W.sentSub],
+      saw: [W.saw, s.nameSent ? '' : W.sawNoName],
+      change: [W.changeHead, W.changeSub],
+      dead: [W.dead, W.deadSub],
+      fail: [W.fail, W.failSub],
+      unsure: [W.unsure, W.unsureSub],
+      many: [W.many, W.manySub]
+    }[s.screen];
+    put('head', head);
+    put('sub', sub);
+
+    const canRing = ['ring', 'fail', 'unsure'].includes(s.screen) || late;
+    $('ring').hidden = !canRing;
+    $('ring').disabled = s.busy;
+    put('ring', s.busy ? W.sending : s.screen === 'ring' ? W.ring : W.again);
+
+    const askName = s.screen === 'change' || (['sent', 'saw'].includes(s.screen) && !s.nameSent);
+    $('form').hidden = !askName;
+    $('save').disabled = s.busy;
+    put('label', W.label);
+    put('save', s.screen === 'change' ? W.keep : W.save);
+    put('problem', s.problem || '');
+
+    put('foot', s.screen === 'ring' ? (s.name ? W.known(s.name) : W.foot)
+      : s.screen === 'sent' && s.nameSent ? W.as(s.name) : '');
+    put('more', s.screen === 'ring' && s.name ? W.change : s.screen === 'saw' ? W.back : '');
+  }
+  // Only touches the page when the words change, so a screen reader doesn't
+  // repeat itself every 3 seconds.
+  function put(id, text) {
+    const el = $(id);
+    if (el.textContent !== text) el.textContent = text;
+    if (id !== 'ring' && id !== 'save') el.hidden = !text;
+  }
+
+  // One question to the server. Throws only when there was no clear answer.
+  async function ask(action, extra) {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const response = await fetch(SERVER, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal,
+        body: JSON.stringify({ action, token, caller, ...extra })
+      });
+      return await response.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  async function ring() {
+    if (s.busy) return;
+    s.busy = true; s.problem = null; draw();
+    let answer;
+    try { answer = await ask('ring', s.name ? { name: s.name } : {}); } catch { answer = null; }
+    s.busy = false;
+    if (answer && answer.ring_id) {
+      Object.assign(s, { screen: 'sent', ringId: answer.ring_id, at: Date.now(), nameSent: Boolean(s.name) });
+      store.set('ring', JSON.stringify({ id: s.ringId, at: s.at, nameSent: s.nameSent }));
+    } else {
+      s.screen = { dead_link: 'dead', not_sent: 'fail', too_many: 'many' }[answer && answer.error] || 'unsure';
+    }
+    draw();
+    scrollTo(0, 0);
+  }
+
+  async function saveName(event) {
+    event.preventDefault();
+    if (s.busy) return;
+    const name = $('name').value.trim();
+    if (!name) { s.problem = W.empty; draw(); $('name').focus(); return; }
+    s.name = name; store.set('name', name); s.problem = null;
+    if (s.screen === 'change') { s.screen = 'ring'; draw(); return; }
+    s.busy = true; draw();
+    let answer;
+    try { answer = await ask('name', { ring_id: s.ringId, name }); } catch { answer = null; }
+    s.busy = false;
+    if (answer && 'seen' in answer) {
+      s.nameSent = true;
+      if (s.screen === 'sent') store.set('ring', JSON.stringify({ id: s.ringId, at: s.at, nameSent: true }));
+      if (answer.seen) saw();
+    } else s.problem = W.nameFail;
+    draw();
+  }
+
+  function saw() { s.screen = 'saw'; store.set('ring', null); }
+
+  // Asks whether Nov saw it. A failed check changes nothing on screen.
+  let checking = false;
+  async function check() {
+    if (s.screen !== 'sent') return;
+    draw(); // time may have made it "late"
+    if (checking || document.hidden) return;
+    checking = true;
+    const id = s.ringId;
+    try {
+      const answer = await ask('status', { ring_id: id });
+      if (answer.seen && s.ringId === id && s.screen === 'sent') { saw(); draw(); }
+    } catch {} finally { checking = false; }
+  }
+
+  $('ring').onclick = ring;
+  $('form').onsubmit = saveName;
+  $('more').onclick = () => {
+    if (s.screen === 'saw') s.screen = 'ring';
+    else { s.screen = 'change'; $('name').value = s.name || ''; }
+    s.problem = null; draw();
+    if (s.screen === 'change') $('name').focus();
+  };
+  setInterval(check, CHECK_EVERY);
+  document.addEventListener('visibilitychange', check);
+  // Opening a second link in the same tab only changes the part after #.
+  addEventListener('hashchange', () => location.reload());
+
+  if (!/^[0-9a-f]{32}$/.test(token)) s.screen = 'dead';
+  else {
+    try {
+      const last = JSON.parse(store.get('ring'));
+      if (last && Date.now() - last.at < KEEP_RING) Object.assign(s, { screen: 'sent', ringId: last.id, at: last.at, nameSent: last.nameSent });
+    } catch {}
+    ask('open').then(a => { if (a.error === 'dead_link') { s.screen = 'dead'; draw(); } }).catch(() => {});
+  }
+  draw();
+  check();
+})();
+</script>
+</body>
+</html>
