@@ -18,7 +18,7 @@
     html { -webkit-text-size-adjust: 100%; background: var(--lilac); }
     body { margin: 0; background: var(--lilac); color: var(--ink); font: 1.0625rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     main { max-width: 480px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom)); }
-    h1, p { margin: 0; text-wrap: balance; }
+    h1, p { margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
     h1 { font-size: 2.5rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; padding: 0 4px; }
     .intro { margin-top: 12px; padding: 0 4px; }
     form { margin-top: 28px; display: grid; gap: 22px; }
@@ -71,7 +71,8 @@
   const $ = id => document.getElementById(id);
   // One random id per page visit, so trying again after bad internet can't
   // save the same answers twice.
-  const id = crypto.randomUUID();
+  // Changed answers get a new id, or the server would keep only the old ones.
+  let id = crypto.randomUUID(), lastText = null;
 
   // Shows what went wrong above the button.
   function problem(text) {
@@ -84,11 +85,17 @@
     const [last_use, helped, opinion] = ['a1', 'a2', 'a3'].map(x => $(x).value.trim());
     if (!last_use && !helped && !opinion) return problem('Answer at least one question first.');
     $('problem').hidden = true;
+    const text = JSON.stringify([last_use, helped, opinion]);
+    if (lastText !== null && text !== lastText) id = crypto.randomUUID();
+    lastText = text;
     $('send').disabled = true;
     $('send').textContent = 'Sending…';
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
     try {
       const answer = await fetch(TABLE, {
         method: 'POST',
+        signal: stop.signal,
         headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ id, last_use, helped, opinion })
       });
@@ -102,7 +109,7 @@
       problem('Your answers weren’t sent. Check your internet and try again.');
       $('send').disabled = false;
       $('send').textContent = 'Send answers';
-    }
+    } finally { clearTimeout(timer); }
   });
 })();
 </script>
