@@ -143,10 +143,10 @@
       late: `${NOV} hasn't seen it yet`, lateSub: 'Or try calling',
       saw: `${NOV} saw it`, sawTop: t => `Sent at ${N(t)}`, sawNoName: `${NOV} can't see who you are yet.`, back: 'Need to ring again?',
       dead: "This link doesn't work", deadSub: `Nobody was alerted. If it's urgent, call ${NOV}.`,
-      fail: "The alert wasn't sent", failSub: `${NOV} was not alerted. Try again, or call.`,
+      fail: "The alert wasn't sent", failSub: `${NOV} was not alerted this time. Try again, or call.`,
       unsure: "We're not sure it was sent", unsureSub: `Check your internet and try again, or call ${NOV}.`,
       many: 'Too many alerts in the last hour', manySub: `${NOV} was not alerted this time. Please call instead.`,
-      lost: `We can't check if ${NOV} saw it`, lostSub: 'Your internet may be off. Try calling.', deadOnly: `If it's urgent, call ${NOV}.`, retry: 'Try again', cancel: 'Cancel'
+      lost: `We can't check if ${NOV} saw it`, lostSub: 'Try calling', deadOnly: `If it's urgent, call ${NOV}.`, retry: 'Try again', cancel: 'Cancel'
     },
     he: {
       title: 'לצלצל ל-Nov',
@@ -162,10 +162,10 @@
       late: `עוד אין תגובה מ-${NOV}`, lateSub: 'או להתקשר',
       saw: `ההתראה נראתה אצל ${NOV}`, sawTop: t => `נשלחה ב-${N(t)}`, sawNoName: `עוד לא ברור ל-${NOV} מי צלצל.`, back: 'צריך לצלצל שוב?',
       dead: 'הקישור הזה לא עובד', deadSub: `לא נשלחה התראה. אם זה דחוף, כדאי להתקשר ל-${NOV}.`,
-      fail: 'ההתראה לא נשלחה', failSub: `ההתראה לא הגיעה ל-${NOV}. אפשר לנסות שוב או להתקשר.`,
+      fail: 'ההתראה לא נשלחה', failSub: `הפעם ההתראה לא הגיעה ל-${NOV}. אפשר לנסות שוב או להתקשר.`,
       unsure: 'לא בטוח שההתראה נשלחה', unsureSub: `כדאי לבדוק את האינטרנט ולנסות שוב, או להתקשר ל-${NOV}.`,
       many: 'יותר מדי התראות בשעה האחרונה', manySub: 'הפעם לא נשלחה התראה. עדיף להתקשר.',
-      lost: `אי אפשר לבדוק אם ההתראה נראתה אצל ${NOV}`, lostSub: 'אולי אין אינטרנט. כדאי להתקשר.', deadOnly: `אם זה דחוף, כדאי להתקשר ל-${NOV}.`, retry: 'לנסות שוב', cancel: 'ביטול'
+      lost: `אי אפשר לבדוק אם ההתראה נראתה אצל ${NOV}`, lostSub: 'כדאי להתקשר', deadOnly: `אם זה דחוף, כדאי להתקשר ל-${NOV}.`, retry: 'לנסות שוב', cancel: 'ביטול'
     }
   };
   const asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
@@ -179,6 +179,9 @@
   // Only the 32 secret characters count, so a dot or bracket that a chat app
   // glued to the end of the link doesn't break it.
   const token = (location.hash.match(/^#([0-9a-f]{32})(?![0-9a-z])/i) || ['', ''])[1].toLowerCase();
+
+  // Each link remembers its own last alert.
+  const ringKey = 'ring-' + token.slice(-6);
 
   // What this browser remembers. Private browsing may refuse; then the page
   // still rings, it just asks for the name again next time.
@@ -198,7 +201,8 @@
   // "not seen yet". lost: the last check got no answer.
   const s = { screen: 'ring', name: cleanName(store.get('name') || '') || null, busy: false, saving: false, problem: null, ringId: null, sentIds: [], at: 0, okAt: 0, lost: false, nameSent: false };
 
-  let ringShownAt = 0;
+  // performance.now(), because a phone's clock can jump back.
+  let ringShownAt = -1e9;
 
   // Shows the current screen. The name box is only hidden or shown, never
   // rebuilt, so an update can't wipe what someone is typing.
@@ -232,7 +236,7 @@
     $('wait').hidden = s.screen !== 'sent' || over;
 
     // A quick double tap on another button must never land on Ring.
-    if (canRing && $('ring').hidden) ringShownAt = Date.now();
+    if (canRing && $('ring').hidden) ringShownAt = performance.now();
     $('ring').hidden = !canRing;
     $('ring').disabled = s.busy;
     put('ringText', s.busy ? W.sending : s.screen === 'ring' ? W.ring : W.again);
@@ -278,7 +282,7 @@
   }
 
   async function ring() {
-    if (s.busy || Date.now() - ringShownAt < 500) return;
+    if (s.busy || performance.now() - ringShownAt < 500) return;
     // A name typed but not sent yet goes along with the ring.
     const typed = $('form').hidden ? null : cleanName($('name').value);
     if (typed) { s.name = typed; store.set('name', typed); }
@@ -303,7 +307,7 @@
   // Keeps the last alert, so reopening the page shows it. "link" stops an
   // alert from one person's link showing up on another person's.
   function remember() {
-    store.set('ring', JSON.stringify({ link: token.slice(-6), id: s.ringId, ids: s.sentIds, at: s.at, nameSent: s.nameSent }));
+    store.set(ringKey, JSON.stringify({ link: token.slice(-6), id: s.ringId, ids: s.sentIds, at: s.at, nameSent: s.nameSent }));
   }
 
   // The same cleaning the server does, so the page shows the name Nov sees.
@@ -326,7 +330,8 @@
     try { answer = await ask('name', { ring_id: id, name }); } catch { answer = null; }
     s.saving = false;
     // They rang again meanwhile, and that ring already carried the name.
-    if (s.busy || s.ringId !== id) { draw(); return; }
+    // Or they already moved on to another screen.
+    if (s.busy || s.ringId !== id || !['sent', 'saw'].includes(s.screen)) { draw(); return; }
     if (answer && 'seen' in answer) {
       s.nameSent = true;
       if (s.screen === 'sent') remember();
@@ -336,13 +341,13 @@
     if (s.nameSent) $('head').focus({ preventScroll: true });
   }
 
-  function saw() { s.screen = 'saw'; s.sentIds = []; store.set('ring', null); }
+  function saw() { s.screen = 'saw'; s.sentIds = []; store.set(ringKey, null); store.set('ring', null); }
 
   // Asks whether Nov saw it. A failed check changes nothing on screen.
   let checking = false;
   async function check() {
     // Also after a failed "Ring again": Nov may still see the alert before it.
-    const waiting = ['sent', 'fail', 'unsure', 'many'].includes(s.screen) && s.sentIds.length;
+    const waiting = ['sent', 'fail', 'unsure', 'many', 'dead'].includes(s.screen) && s.sentIds.length;
     if (!waiting) return;
     draw(); // time may have made it "late"
     if (checking || document.hidden || s.busy || s.saving) return;
@@ -378,7 +383,7 @@
   if (!/^[0-9a-f]{32}$/.test(token)) s.screen = 'dead';
   else {
     try {
-      const last = JSON.parse(store.get('ring'));
+      const last = JSON.parse(store.get(ringKey) || store.get('ring'));
       if (last && (!last.link || last.link === token.slice(-6)) && Date.now() - last.at < KEEP_RING) {
         Object.assign(s, { screen: 'sent', ringId: last.id, sentIds: last.ids || [last.id], at: last.at, nameSent: last.nameSent });
       }
