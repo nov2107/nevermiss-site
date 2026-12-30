@@ -22,11 +22,13 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; background: var(--lilac); }
+    /* On an iPhone the page follows the text size chosen in Settings. */
+    @supports (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
     body {
       margin: 0; min-height: 100vh; min-height: 100dvh; position: relative; overflow-x: clip;
       display: flex; flex-direction: column; align-items: center;
       background: var(--lilac); color: var(--ink); text-align: center;
-      font: 1.0625rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font: 400 1.0625rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     /* The giant letter (or the check, once Nov saw it) behind everything. */
     #back { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -39,58 +41,109 @@
     h1 { font-size: 112px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
     [data-look="saw"] h1 { font-size: 84px; line-height: 1.02; max-width: 5em; margin: 0 auto; }
     [data-look="problem"] h1 { font-size: 44px; line-height: 1.06; letter-spacing: -0.03em; }
-    [data-look="problem"] #sub { margin-top: 12px; }
+    [data-look="problem"] #sub, [data-look="saw"] #sub { margin-top: 12px; }
+    [data-look="name"] #top[hidden] { display: block !important; min-height: 1.25em; }
     :lang(he) h1 { letter-spacing: -0.02em; }
     [data-look="saw"]:lang(he) h1 { font-size: 56px; }
     #sub { font-size: 1.25rem; line-height: 1.3; }
-    #wait { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.25rem; line-height: 1.2; }
-    #wait svg { flex: none; animation: turn 1s steps(8) infinite; }
+    #wait { padding-top: 9px; font-size: 1.25rem; line-height: 1.3; }
+    #wait svg { display: inline-block; vertical-align: -5px; margin-inline-end: 10px; animation: turn 1s steps(8) infinite; }
+    #wait.news { font-weight: 600; }
+    #wait.news svg { display: none; }
     @keyframes turn { to { transform: rotate(360deg); } }
     button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     button:disabled { cursor: default; opacity: 0.6; }
+    #ring[aria-disabled="true"] { cursor: default; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-    h1:focus { outline: 0; }
-    #ring { margin-top: auto; padding: 24px 0 0; background: none; border-radius: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 1.875rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-    #ring span:first-child { width: 206px; height: 206px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transition: transform 120ms ease-out; }
-    #ring:active:not(:disabled) span:first-child { transform: scale(0.96); }
-    .end { width: 100%; padding: 6px 20px max(clamp(16px, 5vh, 44px), env(safe-area-inset-bottom)); color: var(--quiet); }
-    #ring:has(~ .end[hidden]):has(~ form[hidden]) { padding-bottom: max(clamp(24px, 7vh, 56px), env(safe-area-inset-bottom)); }
+    h1:focus, #top:focus { outline: 0; }
+    #ring { margin-top: auto; padding: 24px 0 0; background: none; border-radius: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: min(1.875rem, 13vw); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+    #ring .spin { display: none; }
+    #ring[aria-disabled="true"] .bell { display: none; }
+    #ring[aria-disabled="true"] .spin { display: block; animation: turn 1s steps(8) infinite; }
+    #ring .disc { width: 206px; height: 206px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transition: transform 120ms ease-out; }
+    #ring:active:not([aria-disabled="true"]) .disc { transform: scale(0.96); }
+    .end { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 6px 12px max(clamp(16px, 5vh, 44px), env(safe-area-inset-bottom)); color: var(--quiet); }
+    #ring.last { padding-bottom: calc(max(clamp(16px, 5vh, 44px), env(safe-area-inset-bottom)) + 28px); }
     .down { margin-top: auto; }
-    #foot { font-size: 1rem; overflow-wrap: anywhere; }
+    #foot { font-size: 1rem; word-break: break-word; overflow-wrap: anywhere; white-space: pre-line; }
+    #foot:not([hidden]) + #more { margin-block: -11px; padding: 0 6px; }
     #facts { width: calc(100% - 32px); margin: auto 16px 8px; padding: 0 20px; border-radius: 26px; background: #fff; }
     #facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; }
     #facts div + div { border-top: 1px solid #E3E3E8; }
     dt { flex: none; }
     dd { margin: 0; color: #5F5F64; min-width: 0; overflow-wrap: anywhere; text-align: end; }
     form { width: 100%; margin-top: auto; background: #F2F2F7; border-radius: 38px 38px 0 0; padding: 30px 16px max(44px, env(safe-area-inset-bottom)); display: grid; gap: 18px; }
-    #ring:not([hidden]) ~ form { margin-top: 28px; }
-    h2 { font-size: 1.5rem; line-height: 1.12; font-weight: 700; letter-spacing: -0.022em; }
+    /* Ring again and the name box together: smaller, so the box isn't cut off. */
+    .both #ring { padding-top: 16px; gap: 12px; }
+    .both #ring .disc { width: 168px; height: 168px; }
+    .both .end { padding-bottom: 0; }
+    .both form { margin-top: 16px; padding: 18px 16px max(16px, env(safe-area-inset-bottom)); gap: 10px; }
+    .both #formSub { display: none; }
+    /* Cancel belongs to the box it cancels. */
+    [data-screen="change"] form { padding-bottom: 4px; }
+    [data-screen="change"] .end { order: 1; padding-top: 0; background: #F2F2F7; }
+    h2 { font-size: min(1.5rem, 11vw); line-height: 1.12; font-weight: 700; letter-spacing: -0.022em; }
     h2 + p { margin-top: 4px; color: #5F5F64; }
     .field { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 26px; padding: 0 20px; }
+    .field label { flex: none; color: #5F5F64; }
     .field:focus-within { outline: 3px solid var(--ink); }
     .field input:focus-visible { outline: 0; }
-    input { flex: 1; min-width: 0; width: 0; height: 56px; border: 0; outline: 0; padding: 0; background: none; font: inherit; color: var(--ink); }
+    input { flex: 1; min-width: 0; width: 0; height: max(56px, 1.5em); border: 0; outline: 0; padding: 0; background: none; font: inherit; color: var(--ink); }
     .main { min-height: 54px; border-radius: 27px; background: var(--ink); color: #fff; font-weight: 600; padding: 0 20px; }
-    .text { min-height: 44px; background: none; font-weight: 600; color: var(--ink); padding: 0 12px; }
+    .text { min-height: 44px; background: none; font-weight: 600; color: var(--ink); padding: 0 12px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     #problem { color: #B3260F; font-size: 0.9375rem; }
-    @media (max-height: 620px) { #ring span:first-child { width: 168px; height: 168px; } h1 { font-size: 92px; } }
-    @media (prefers-reduced-motion: reduce) { #ring span:first-child { transition: none; } #wait svg { animation: none; } }
+    @media (max-height: 760px) { .both .say { padding-top: max(20px, env(safe-area-inset-top)); } }
+    @media (max-height: 620px) {
+      #ring .disc { width: 168px; height: 168px; }
+      h1 { font-size: 92px; }
+      .both #ring .disc { width: 112px; height: 112px; }
+      .both h1 { font-size: 72px; }
+      .both .say { padding-top: max(16px, env(safe-area-inset-top)); }
+      .both .disc svg { width: 60px; height: 60px; }
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .say { padding-top: 16px; }
+      h1, [data-look="saw"] h1 { font-size: 64px; }
+      [data-look="problem"] h1 { font-size: 34px; }
+      #ring { padding-top: 12px; gap: 10px; }
+      #ring .disc { width: 132px; height: 132px; }
+      .both #ring .disc { width: 96px; height: 96px; }
+      #check { width: 300px; height: 300px; left: calc(50% - 150px); top: 70px; }
+      form { padding: 16px; gap: 10px; }
+      #formSub { display: none; }
+      #letter { top: 150px; }
+    }
+    @media (min-width: 700px) and (min-height: 481px) {
+      #letter { left: 50%; transform: translateX(-50%); letter-spacing: 0; font-size: max(800px, 125vh); }
+      form { border-radius: 38px; margin-bottom: 40px; padding-bottom: 30px; }
+      [data-screen="change"] form { border-radius: 38px 38px 0 0; margin-bottom: 0; padding-bottom: 4px; }
+      [data-screen="change"] .end { border-radius: 0 0 38px 38px; margin-bottom: 40px; padding-bottom: 16px; }
+    }
+    @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+    @keyframes tick { from { stroke-dashoffset: 1; } }
+    @media (prefers-reduced-motion: no-preference) {
+      form { animation: rise 380ms cubic-bezier(.32, .72, 0, 1); }
+      #check path { stroke-dasharray: 1; animation: tick 450ms cubic-bezier(.32, .72, 0, 1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .disc { transition: none !important; } #wait svg, #ring .spin { animation: none !important; } }
   </style>
 </head>
 <body>
   <div id="back" aria-hidden="true">
     <span id="letter">N</span>
-    <svg id="check" width="560" height="560" viewBox="0 0 24 24" fill="none" stroke="#B6A3FB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4.5 12.8l5 5L19.5 6.5"/></svg>
+    <svg id="check" width="560" height="560" viewBox="0 0 24 24" fill="none" stroke="#B6A3FB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" hidden><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.5"/></svg>
   </div>
   <main>
     <div class="say" aria-live="polite">
-      <p id="top"></p>
+      <p id="top" tabindex="-1"></p>
       <h1 id="head" tabindex="-1"></h1>
       <p id="sub"></p>
       <p id="wait" hidden><svg width="24" height="24" viewBox="0 0 24 24" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5V7" transform="rotate(0 12 12)" opacity="0.2"/><path d="M12 2.5V7" transform="rotate(45 12 12)" opacity="0.3"/><path d="M12 2.5V7" transform="rotate(90 12 12)" opacity="0.4"/><path d="M12 2.5V7" transform="rotate(135 12 12)" opacity="0.5"/><path d="M12 2.5V7" transform="rotate(180 12 12)" opacity="0.6"/><path d="M12 2.5V7" transform="rotate(225 12 12)" opacity="0.7"/><path d="M12 2.5V7" transform="rotate(270 12 12)" opacity="0.8"/><path d="M12 2.5V7" transform="rotate(315 12 12)" opacity="0.9"/></svg><span id="waitText"></span></p>
     </div>
+    <p id="said" class="unseen" role="status"></p>
     <button id="ring" type="button" hidden>
-      <span aria-hidden="true"><svg width="104" height="104" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5c-4 0-6.5 3-6.7 6.700L5 13.500c-.1 1.500-.9 2.300-1.700 3.200-.6.7-.2 1.800.8 1.800h15.800c1 0 1.400-1.100.8-1.800-.8-.9-1.600-1.700-1.700-3.200l-.3-4.300C18.500 5.500 16 2.500 12 2.500zM9.300 20a2.800 2.800 0 0 0 5.400 0z"/></svg></span>
+      <span class="disc" aria-hidden="true"><svg class="spin" width="72" height="72" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5V7" transform="rotate(0 12 12)" opacity="0.2"/><path d="M12 2.5V7" transform="rotate(45 12 12)" opacity="0.3"/><path d="M12 2.5V7" transform="rotate(90 12 12)" opacity="0.4"/><path d="M12 2.5V7" transform="rotate(135 12 12)" opacity="0.5"/><path d="M12 2.5V7" transform="rotate(180 12 12)" opacity="0.6"/><path d="M12 2.5V7" transform="rotate(225 12 12)" opacity="0.7"/><path d="M12 2.5V7" transform="rotate(270 12 12)" opacity="0.8"/><path d="M12 2.5V7" transform="rotate(315 12 12)" opacity="0.9"/></svg><svg class="bell" width="104" height="104" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5c-4 0-6.5 3-6.7 6.700L5 13.500c-.1 1.500-.9 2.300-1.700 3.200-.6.7-.2 1.800.8 1.800h15.800c1 0 1.400-1.100.8-1.800-.8-.9-1.600-1.700-1.700-3.200l-.3-4.300C18.500 5.500 16 2.500 12 2.500zM9.300 20a2.800 2.800 0 0 0 5.400 0z"/></svg></span>
       <span id="ringText"></span>
     </button>
     <dl id="facts" hidden>
@@ -122,6 +175,7 @@
   const CHECK_EVERY = 3000;            // ask "seen yet?" every 3 seconds
   const LATE_AFTER = 2 * 60 * 1000;    // then say "hasn't seen it yet"
   const KEEP_RING = 10 * 60 * 1000;    // reopening the page shows the last alert for this long
+  const TOO_OLD = 30 * 60 * 1000;      // a page left open goes back to Ring after this
 
   // The page follows the phone's language. In Hebrew nothing assumes whether
   // Nov or the caller is a man or a woman. N() keeps names in the right place
@@ -133,39 +187,39 @@
       title: 'Ring Nov',
       silent: 'Rings even on silent',
       ring: `Ring ${NOV}`, again: 'Ring again', sending: 'Sending…',
-      foot: 'Only for urgent things',
-      known: n => `${NOV} will see it's ${N(n)}.`, change: 'Change name',
-      sent: 'Alert sent', wait: `Waiting for ${NOV} to see it`, sentSub: `Keep this page open. It changes when ${NOV} sees it.`,
+      foot: 'Rings right away. Only if it’s urgent.', slow: 'Slow connection. If it’s urgent, call.',
+      known: n => `${NOV} will see it’s ${N(n)}.`, change: 'Change name',
+      sent: 'Alert sent', wait: `Waiting for ${NOV} to see it`, sentSub: `You can call too.\nThis page changes when ${NOV} sees it.`, noCheck: 'Can’t check right now. Trying again…',
       sentAt: 'Sent', from: 'From',
       who: 'Who’s ringing?', whoSub: `${NOV} will see this name.`, label: 'Name', save: 'Send my name', keep: 'Save',
-      changeHead: 'Change your name', changeSub: `This won't ring ${NOV}'s phone.`,
-      empty: 'Type your name first.', nameFail: "Your name wasn't sent. Try again.",
-      late: `${NOV} hasn't seen it yet`, lateSub: 'Or try calling',
-      saw: `${NOV} saw it`, sawTop: t => `Sent at ${N(t)}`, sawNoName: `${NOV} can't see who you are yet.`, back: 'Need to ring again?',
-      dead: "This link doesn't work", deadSub: `Nobody was alerted. If it's urgent, call ${NOV}.`,
-      fail: "The alert wasn't sent", failSub: `${NOV} was not alerted this time. Try again, or call.`,
-      unsure: "We're not sure it was sent", unsureSub: `Check your internet and try again, or call ${NOV}.`,
-      many: 'Too many alerts in the last hour', manySub: `${NOV} was not alerted this time. Please call instead.`,
-      lost: `We can't check if ${NOV} saw it`, lostSub: 'Try calling', deadOnly: `If it's urgent, call ${NOV}.`, retry: 'Try again', cancel: 'Cancel'
+      changeHead: 'Change your name', changeSub: `This won’t ring ${NOV}’s phone.`,
+      empty: 'Type your name first.', nameFail: 'Your name wasn’t sent. Try again.', nameOk: 'Your name was sent.',
+      late: `${NOV} hasn’t seen it yet`, lateSub: 'You can also call.',
+      saw: `${NOV} saw it`, sawBefore: t => `${NOV} saw your alert from ${N(t)}`, sawTop: t => `Sent at ${N(t)}`, sawNoName: `${NOV} can’t see who you are yet.`, back: 'Need to ring again?',
+      dead: 'This link doesn’t work', deadSub: `Nobody was alerted. Call ${NOV} if it’s urgent, and ask for a new link.`,
+      fail: 'The alert wasn’t sent', failSub: `${NOV} was not alerted this time. Try again, or call.`,
+      unsure: 'We’re not sure it was sent', unsureSub: `Check your internet and try again, or call ${NOV}.`,
+      many: 'Too many alerts in the last hour', manySub: `The limit is shared by everyone with this link. ${NOV} was not alerted this time. Please call.`,
+      lost: `We can’t check if ${NOV} saw it`, lostSub: `Check your internet, or call ${NOV}.`, deadOnly: `Call ${NOV} if it’s urgent, and ask for a new link.`, retry: 'Back', cancel: 'Cancel'
     },
     he: {
       title: 'לצלצל ל-Nov',
-      silent: 'מצלצל גם במצב שקט',
-      ring: `לצלצל ל-${NOV}`, again: 'לצלצל שוב', sending: 'שליחה…',
-      foot: 'רק לדברים דחופים',
+      silent: 'הטלפון יצלצל גם במצב שקט',
+      ring: `לצלצל ל-${NOV}`, again: 'לצלצל שוב', sending: 'שולחים…',
+      foot: 'מצלצל מיד. רק לדברים דחופים.', slow: 'החיבור איטי. אם זה דחוף, כדאי להתקשר.',
       known: n => `השם שיופיע אצל ${NOV}: ${N(n)}`, change: 'שינוי שם',
-      sent: 'ההתראה נשלחה', wait: `מחכים לתגובה מ-${NOV}`, sentSub: 'כדאי להשאיר את הדף פתוח. הוא יתעדכן כשההתראה תיראה.',
+      sent: 'ההתראה נשלחה', wait: 'ממתינים לאישור צפייה', sentSub: 'אפשר גם להתקשר.\nאישור הצפייה יופיע כאן.', noCheck: 'אי אפשר לבדוק כרגע. מנסים שוב…',
       sentAt: 'שעת שליחה', from: 'מאת',
       who: 'מי מצלצל?', whoSub: `השם הזה יופיע אצל ${NOV}.`, label: 'שם', save: 'שליחת השם שלי', keep: 'שמירה',
-      changeHead: 'שינוי השם שלך', changeSub: `זה לא יצלצל אצל ${NOV}.`,
-      empty: 'קודם צריך לכתוב שם.', nameFail: 'השם לא נשלח. אפשר לנסות שוב.',
-      late: `עוד אין תגובה מ-${NOV}`, lateSub: 'או להתקשר',
-      saw: `ההתראה נראתה אצל ${NOV}`, sawTop: t => `נשלחה ב-${N(t)}`, sawNoName: `עוד לא ברור ל-${NOV} מי צלצל.`, back: 'צריך לצלצל שוב?',
-      dead: 'הקישור הזה לא עובד', deadSub: `לא נשלחה התראה. אם זה דחוף, כדאי להתקשר ל-${NOV}.`,
+      changeHead: 'שינוי השם שלך', changeSub: `הטלפון של ${NOV} לא יצלצל.`,
+      empty: 'קודם צריך לכתוב שם.', nameFail: 'השם לא נשלח. אפשר לנסות שוב.', nameOk: 'השם שלך נשלח.',
+      late: 'ההתראה עוד לא נצפתה', lateSub: 'אפשר גם להתקשר.',
+      saw: 'ההתראה נצפתה', sawBefore: t => `ההתראה מ-${N(t)} נצפתה`, sawTop: t => `נשלחה ל-${NOV} ב-${N(t)}`, sawNoName: `השם שלך עוד לא הופיע אצל ${NOV}.`, back: 'צריך לצלצל שוב?',
+      dead: 'הקישור הזה לא עובד', deadSub: `לא נשלחה התראה. אם זה דחוף, כדאי להתקשר ל-${NOV} ולבקש קישור חדש.`,
       fail: 'ההתראה לא נשלחה', failSub: `הפעם ההתראה לא הגיעה ל-${NOV}. אפשר לנסות שוב או להתקשר.`,
       unsure: 'לא בטוח שההתראה נשלחה', unsureSub: `כדאי לבדוק את האינטרנט ולנסות שוב, או להתקשר ל-${NOV}.`,
-      many: 'יותר מדי התראות בשעה האחרונה', manySub: 'הפעם לא נשלחה התראה. עדיף להתקשר.',
-      lost: `אי אפשר לבדוק אם ההתראה נראתה אצל ${NOV}`, lostSub: 'כדאי להתקשר', deadOnly: `אם זה דחוף, כדאי להתקשר ל-${NOV}.`, retry: 'לנסות שוב', cancel: 'ביטול'
+      many: 'יותר מדי התראות בשעה האחרונה', manySub: `המגבלה משותפת לכל מי שמשתמש בקישור. הפעם לא נשלחה התראה. כדאי להתקשר ל-${NOV}.`,
+      lost: 'אי אפשר לבדוק אם ההתראה נצפתה', lostSub: `כדאי לבדוק את האינטרנט או להתקשר ל-${NOV}.`, deadOnly: `אם זה דחוף, כדאי להתקשר ל-${NOV} ולבקש קישור חדש.`, retry: 'חזרה', cancel: 'ביטול'
     }
   };
   const asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
@@ -190,7 +244,7 @@
     set(k, v) { try { v === null ? localStorage.removeItem('nm-' + k) : localStorage.setItem('nm-' + k, v); } catch {} }
   };
   let caller = store.get('caller');
-  if (!caller) {
+  if (!/^[0-9a-f]{32}$/.test(caller || '')) {
     caller = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
     store.set('caller', caller);
   }
@@ -198,28 +252,35 @@
   // screen: ring | sent | saw | change | dead | fail | unsure | many
   // sentIds: every alert of the last minutes, because Nov may stop the first
   // one after a second was sent. okAt: the last time the server really said
-  // "not seen yet". lost: the last check got no answer.
-  const s = { screen: 'ring', name: cleanName(store.get('name') || '') || null, busy: false, saving: false, problem: null, ringId: null, sentIds: [], at: 0, okAt: 0, lost: false, nameSent: false };
+  // "not seen yet". lost: the last check got no answer, since lostAt. named: the name was
+  // just sent. slow: the ring takes long. sawAt: when an alert Nov already saw
+  // was sent. movedAt: when the last ring got its answer.
+  const s = { screen: 'ring', name: cleanName(store.get('name') || '') || null, busy: false, saving: false, problem: null, ringId: null, sentIds: [], at: 0, okAt: 0, lost: false, nameSent: false, lostAt: 0, named: false, slow: false, sawAt: 0, movedAt: 0 };
 
   // performance.now(), because a phone's clock can jump back.
-  let ringShownAt = -1e9;
+  let ringShownAt = -1e9, drawn = false;
 
   // Shows the current screen. The name box is only hidden or shown, never
   // rebuilt, so an update can't wipe what someone is typing.
   function draw() {
     // "Hasn't seen it yet" is only said when the server just told us so.
-    const waited = s.screen === 'sent' && Date.now() - s.at >= LATE_AFTER;
-    const lost = waited && s.lost;
+    // A phone clock that was moved back also counts as waited, or Ring stays away.
+    const age = Date.now() - s.at;
+    const waited = s.screen === 'sent' && (age >= LATE_AFTER || age < -5000);
+    // One failed check is not news; several in a row are.
+    const failing = s.lost && Date.now() - s.lostAt >= 9000;
+    const lost = waited && failing;
     const late = waited && !lost && s.okAt - s.at >= LATE_AFTER;
     const over = late || lost;
-    const time = new Date(s.at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+    const clock = at => new Date(at).toLocaleTimeString(lang, { hour: lang === 'he' ? '2-digit' : 'numeric', minute: '2-digit' });
+    const time = clock(s.at);
     const askName = s.screen === 'change' || (['sent', 'saw'].includes(s.screen) && !s.nameSent);
-    const canRing = ['ring', 'fail', 'unsure'].includes(s.screen) || over;
+    const canRing = ['ring', 'fail', 'unsure'].includes(s.screen) || waited;
     // The small line, the big words, and the line under them.
     const [top, head, sub] = {
-      ring: [W.silent, NOV, ''],
-      sent: [lost ? W.lost : late ? W.late : W.sent, NOV, ''],
-      saw: [W.sawTop(time), W.saw, s.nameSent ? '' : W.sawNoName],
+      ring: [s.sawAt ? W.sawBefore(clock(s.sawAt)) : W.silent, NOV, ''],
+      sent: [over ? W.sawTop(time) : W.sent, NOV, ''],
+      saw: [W.sawTop(time), W.saw, !s.nameSent ? W.sawNoName : s.named ? W.nameOk : ''],
       change: ['', NOV, ''],
       dead: ['', W.dead, s.sentIds.length ? W.deadOnly : W.deadSub],
       fail: ['', W.fail, W.failSub],
@@ -232,16 +293,23 @@
     put('top', top);
     put('head', head);
     put('sub', sub);
-    put('waitText', W.wait);
-    $('wait').hidden = s.screen !== 'sent' || over;
+    // Under the name: what we know about the alert right now.
+    put('waitText', lost ? W.lost : late ? W.late : failing ? W.noCheck : W.wait);
+    $('wait').hidden = s.screen !== 'sent';
+    $('wait').classList.toggle('news', over);
+    document.body.dataset.screen = s.screen;
+    document.body.classList.toggle('both', canRing && askName);
 
     // A quick double tap on another button must never land on Ring.
-    if (canRing && $('ring').hidden) ringShownAt = performance.now();
+    if (drawn && canRing && $('ring').hidden) ringShownAt = performance.now();
+    drawn = true;
     $('ring').hidden = !canRing;
-    $('ring').disabled = s.busy;
+    // Not "disabled": that would throw a screen reader off the button.
+    $('ring').setAttribute('aria-disabled', s.busy);
+    say(s.busy ? (s.slow ? W.slow : W.sending) : '');
     put('ringText', s.busy ? W.sending : s.screen === 'ring' ? W.ring : W.again);
 
-    const facts = s.screen === 'sent' && !over && s.nameSent;
+    const facts = s.screen === 'sent' && !waited && s.nameSent;
     $('facts').hidden = !facts;
     put('sentAt', W.sentAt); put('sentTime', time);
     put('from', W.from); put('fromName', s.name || '');
@@ -254,11 +322,12 @@
     put('save', s.screen === 'change' ? W.keep : W.save);
     put('problem', s.problem || '');
 
-    put('foot', s.screen === 'ring' ? (s.name ? W.known(s.name) : W.foot) : lost ? W.lostSub : late ? W.lateSub : facts ? W.sentSub : '');
+    put('foot', s.busy && s.slow ? W.slow : s.screen === 'ring' ? (s.name ? W.known(s.name) : W.foot) : lost ? W.lostSub : waited ? (s.named ? `${W.nameOk}\n` : '') + W.lateSub : facts ? W.sentSub : '');
     put('more', s.screen === 'ring' && s.name ? W.change : s.screen === 'saw' ? W.back : s.screen === 'many' ? W.retry : s.screen === 'change' ? W.cancel : '');
     $('more').disabled = s.busy;
     $('end').hidden = !$('foot').textContent && !$('more').textContent;
     $('end').classList.toggle('down', !canRing && !facts && !askName);
+    $('ring').classList.toggle('last', $('end').hidden && !askName);
   }
   // Only touches the page when the words change, so a screen reader doesn't
   // repeat itself every 3 seconds.
@@ -268,16 +337,22 @@
     if (id !== 'save') el.hidden = !text;
   }
 
+  // Words only a screen reader says.
+  function say(text) { if ($('said').textContent !== text) $('said').textContent = text; }
+
   // One question to the server. Throws only when there was no clear answer.
   async function ask(action, extra) {
     const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 20000);
+    const timer = setTimeout(() => stop.abort(), action === 'status' ? 8000 : 20000);
     try {
       const response = await fetch(SERVER, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal,
+        // keepalive: the ring still goes out when someone taps and leaves at once.
+        // text/plain: the browser sends it straight away, without asking first.
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, signal: stop.signal,
         body: JSON.stringify({ action, token, caller, ...extra })
       });
-      return await response.json();
+      const answer = await response.json();
+      return answer && typeof answer === 'object' ? answer : {};
     } finally { clearTimeout(timer); }
   }
 
@@ -286,12 +361,14 @@
     // A name typed but not sent yet goes along with the ring.
     const typed = $('form').hidden ? null : cleanName($('name').value);
     if (typed) { s.name = typed; store.set('name', typed); }
-    s.busy = true; s.problem = null; draw();
+    s.busy = true; s.problem = null; s.slow = false; draw();
+    const slow = setTimeout(() => { s.slow = true; draw(); }, 6000);
     let answer;
     try { answer = await ask('ring', s.name ? { name: s.name } : {}); } catch { answer = null; }
-    s.busy = false;
+    clearTimeout(slow);
+    s.busy = false; s.slow = false; s.named = false; s.movedAt = Date.now();
     if (answer && answer.ring_id) {
-      Object.assign(s, { screen: 'sent', ringId: answer.ring_id, at: Date.now(), okAt: 0, lost: false, nameSent: Boolean(s.name) });
+      Object.assign(s, { screen: 'sent', ringId: answer.ring_id, at: Date.now(), okAt: 0, lost: false, sawAt: 0, nameSent: Boolean(s.name) });
       // Nov may stop an earlier alert instead, so that one gets the name too.
       if (s.name) s.sentIds.filter(id => id !== answer.ring_id).forEach(id => ask('name', { ring_id: id, name: s.name }).catch(() => {}));
       s.sentIds = [...new Set([answer.ring_id, ...s.sentIds])].slice(0, 5);
@@ -301,18 +378,19 @@
     }
     draw();
     scrollTo(0, 0);
-    $('head').focus({ preventScroll: true });
+    $(s.screen === 'sent' ? 'top' : 'head').focus({ preventScroll: true });
   }
 
   // Keeps the last alert, so reopening the page shows it. "link" stops an
   // alert from one person's link showing up on another person's.
   function remember() {
-    store.set(ringKey, JSON.stringify({ link: token.slice(-6), id: s.ringId, ids: s.sentIds, at: s.at, nameSent: s.nameSent }));
+    store.set(ringKey, JSON.stringify({ link: token.slice(-6), id: s.ringId, ids: s.sentIds, at: s.at, nameSent: s.nameSent, seen: s.screen === 'saw' }));
   }
 
   // The same cleaning the server does, so the page shows the name Nov sees.
   function cleanName(raw) {
-    return Array.from(raw.replace(/[\p{Cc}%]/gu, ' ').replace(/\s+/g, ' ').trim()).slice(0, 40).join('').trim();
+    const name = Array.from(raw.replace(/[\p{Cc}%]/gu, ' ').replace(/\s+/g, ' ').trim()).slice(0, 40).join('').trim();
+    return /[\p{L}\p{N}\p{S}\p{P}]/u.test(name) ? name : ''; // invisible characters are not a name
   }
 
   async function saveName(event) {
@@ -333,15 +411,15 @@
     // Or they already moved on to another screen.
     if (s.busy || s.ringId !== id || !['sent', 'saw'].includes(s.screen)) { draw(); return; }
     if (answer && 'seen' in answer) {
-      s.nameSent = true;
-      if (s.screen === 'sent') remember();
+      s.nameSent = true; s.named = true;
+      remember();
       if (answer.seen) saw();
     } else s.problem = W.nameFail;
     draw();
     if (s.nameSent) $('head').focus({ preventScroll: true });
   }
 
-  function saw() { s.screen = 'saw'; s.sentIds = []; store.set(ringKey, null); store.set('ring', null); }
+  function saw() { s.screen = 'saw'; s.movedAt = Date.now(); remember(); s.sentIds = []; store.set('ring', null); }
 
   // Asks whether Nov saw it. A failed check changes nothing on screen.
   let checking = false;
@@ -359,8 +437,10 @@
     if (s.sentIds !== ids || s.busy || s.saving) return;
     const seen = answers.findIndex(a => a && a.seen);
     if (seen >= 0) { s.ringId = ids[seen]; saw(); }
+    // Apple refused it after all.
+    else if (s.screen === 'sent' && answers[0] && answers[0].error === 'not_sent') { s.screen = 'fail'; s.sentIds = ids.slice(1); store.set(ringKey, null); }
     else if (answers[0] && 'seen' in answers[0]) { s.okAt = Date.now(); s.lost = false; }
-    else s.lost = true;
+    else if (!s.lost) { s.lost = true; s.lostAt = Date.now(); }
     draw();
   }
 
@@ -369,14 +449,34 @@
   $('more').onclick = () => {
     if (s.busy) return;
     // After "too many", keep following the alerts that were sent.
+    if (s.screen === 'saw') {
+      // A name typed but not sent yet still goes to Nov, and with the next ring.
+      const typed = $('form').hidden ? null : cleanName($('name').value);
+      if (typed) { s.name = typed; store.set('name', typed); ask('name', { ring_id: s.ringId, name: typed }).catch(() => {}); }
+      s.sawAt = s.at;
+    }
     if (s.screen === 'many' && s.sentIds.length) s.screen = 'sent';
     else if (['saw', 'many', 'change'].includes(s.screen)) s.screen = 'ring';
     else { s.screen = 'change'; $('name').value = s.name || ''; }
     s.problem = null; draw();
     if (s.screen === 'change') $('name').focus();
+    else if ($('more').hidden) $('head').focus({ preventScroll: true });
   };
   setInterval(check, CHECK_EVERY);
   document.addEventListener('visibilitychange', check);
+  // An old "Nov saw it" or "too many" must not look like news, and Ring must
+  // be there for whoever comes back hours later.
+  function tooOld() {
+    if (Math.abs(Date.now() - s.sawAt) > TOO_OLD && s.sawAt) { s.sawAt = 0; draw(); }
+    if (['ring', 'change', 'dead'].includes(s.screen) || document.hidden || s.busy || s.saving) return;
+    // An alert that is still waiting stays much longer: its answer may come.
+    const limit = s.screen === 'sent' ? 12 * 60 * 60 * 1000 : TOO_OLD;
+    if (Math.abs(Date.now() - (s.movedAt || s.at)) < limit || (document.activeElement === $('name') && $('name').value)) return;
+    Object.assign(s, { screen: 'ring', sentIds: [], ringId: null, problem: null, lost: false, named: false });
+    draw();
+  }
+  setInterval(tooOld, 1000);
+  document.addEventListener('visibilitychange', tooOld);
   // Opening a second link in the same tab only changes the part after #.
   addEventListener('hashchange', () => location.reload());
 
@@ -384,8 +484,12 @@
   else {
     try {
       const last = JSON.parse(store.get(ringKey) || store.get('ring'));
-      if (last && (!last.link || last.link === token.slice(-6)) && Date.now() - last.at < KEEP_RING) {
-        Object.assign(s, { screen: 'sent', ringId: last.id, sentIds: last.ids || [last.id], at: last.at, nameSent: last.nameSent });
+      if (last && (!last.link || last.link === token.slice(-6)) && last.id && Math.abs(Date.now() - last.at) < KEEP_RING) {
+        // Already seen: Ring is one tap away again, with a line about that
+        // alert. Only a name that is still missing keeps the "saw it" screen.
+        if (last.seen && last.nameSent) s.sawAt = last.at;
+        else Object.assign(s, { screen: last.seen ? 'saw' : 'sent', ringId: last.id, sentIds: last.seen ? [] : Array.isArray(last.ids) && last.ids.length ? last.ids : [last.id], at: last.at, nameSent: Boolean(last.nameSent) });
+        if (!s.sawAt && !s.nameSent) $('name').value = s.name || '';
       }
     } catch {}
     ask('open').then(a => { if (a.error === 'dead_link') { s.screen = 'dead'; draw(); } }).catch(() => {});
