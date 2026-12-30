@@ -90,10 +90,12 @@
     lastText = text;
     $('send').disabled = true;
     $('send').textContent = 'Sending…';
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
     try {
       const answer = await fetch(TABLE, {
         method: 'POST',
-        signal: AbortSignal.timeout(20000),
+        signal: stop.signal,
         headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ id, last_use, helped, opinion })
       });
@@ -107,7 +109,7 @@
       problem('Your answers weren’t sent. Check your internet and try again.');
       $('send').disabled = false;
       $('send').textContent = 'Send answers';
-    }
+    } finally { clearTimeout(timer); }
   });
 })();
 </script>

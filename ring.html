@@ -278,7 +278,7 @@
   }
 
   async function ring() {
-    if (s.busy || s.saving || Date.now() - ringShownAt < 500) return;
+    if (s.busy || Date.now() - ringShownAt < 500) return;
     // A name typed but not sent yet goes along with the ring.
     const typed = $('form').hidden ? null : cleanName($('name').value);
     if (typed) { s.name = typed; store.set('name', typed); }
@@ -319,9 +319,14 @@
     s.name = name; store.set('name', name); s.problem = null;
     if (s.screen === 'change') { s.screen = 'ring'; draw(); $('head').focus({ preventScroll: true }); return; }
     s.saving = true; draw();
+    const id = s.ringId;
+    // Nov may stop an earlier alert instead, so those get the name too.
+    s.sentIds.filter(x => x !== id).forEach(x => ask('name', { ring_id: x, name }).catch(() => {}));
     let answer;
-    try { answer = await ask('name', { ring_id: s.ringId, name }); } catch { answer = null; }
+    try { answer = await ask('name', { ring_id: id, name }); } catch { answer = null; }
     s.saving = false;
+    // They rang again meanwhile, and that ring already carried the name.
+    if (s.busy || s.ringId !== id) { draw(); return; }
     if (answer && 'seen' in answer) {
       s.nameSent = true;
       if (s.screen === 'sent') remember();
@@ -358,7 +363,9 @@
   $('form').onsubmit = saveName;
   $('more').onclick = () => {
     if (s.busy) return;
-    if (['saw', 'many', 'change'].includes(s.screen)) s.screen = 'ring';
+    // After "too many", keep following the alerts that were sent.
+    if (s.screen === 'many' && s.sentIds.length) s.screen = 'sent';
+    else if (['saw', 'many', 'change'].includes(s.screen)) s.screen = 'ring';
     else { s.screen = 'change'; $('name').value = s.name || ''; }
     s.problem = null; draw();
     if (s.screen === 'change') $('name').focus();

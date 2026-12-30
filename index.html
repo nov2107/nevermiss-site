@@ -299,10 +299,12 @@
       button.disabled = true;
       button.textContent = 'Joining…';
 
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
       try {
         const response = await fetch(ENDPOINT, {
           method: 'POST',
-          signal: AbortSignal.timeout(20000),
+          signal: stop.signal,
           headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
           body: JSON.stringify({ email, source: (list === 'android' ? 'android' + (ref ? '-' + ref : '') : ref || form.dataset.source).slice(0, 40) }),
         });
@@ -317,6 +319,7 @@
         form.classList.add('is-error');
         status.textContent = 'That didn’t go through. Check your connection and try again, or email info.nevermiss@gmail.com.';
       } finally {
+        clearTimeout(timer);
         form.classList.remove('is-sending');
         button.disabled = false;
         button.textContent = idleLabel;
