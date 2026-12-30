@@ -49,13 +49,14 @@
     button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     button:disabled { cursor: default; opacity: 0.6; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    h1:focus { outline: 0; }
     #ring { margin-top: auto; padding: 24px 0 0; background: none; border-radius: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 1.875rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
     #ring span:first-child { width: 206px; height: 206px; border-radius: 50%; background: var(--red); display: grid; place-items: center; transition: transform 120ms ease-out; }
     #ring:active:not(:disabled) span:first-child { transform: scale(0.96); }
     .end { width: 100%; padding: 6px 20px max(clamp(16px, 5vh, 44px), env(safe-area-inset-bottom)); color: var(--quiet); }
     #ring:has(~ .end[hidden]):has(~ form[hidden]) { padding-bottom: max(clamp(24px, 7vh, 56px), env(safe-area-inset-bottom)); }
     .down { margin-top: auto; }
-    #foot { font-size: 1rem; }
+    #foot { font-size: 1rem; overflow-wrap: anywhere; }
     #facts { width: calc(100% - 32px); margin: auto 16px 8px; padding: 0 20px; border-radius: 26px; background: #fff; }
     #facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; }
     #facts div + div { border-top: 1px solid #E3E3E8; }
@@ -79,12 +80,12 @@
 <body>
   <div id="back" aria-hidden="true">
     <span id="letter">N</span>
-    <svg id="check" width="560" height="560" viewBox="0 0 24 24" fill="none" stroke="#B6A3FB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4.5 12.8l5 5L19.5 6.500"/></svg>
+    <svg id="check" width="560" height="560" viewBox="0 0 24 24" fill="none" stroke="#B6A3FB" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M4.5 12.8l5 5L19.5 6.5"/></svg>
   </div>
   <main>
     <div class="say" aria-live="polite">
       <p id="top"></p>
-      <h1 id="head"></h1>
+      <h1 id="head" tabindex="-1"></h1>
       <p id="sub"></p>
       <p id="wait" hidden><svg width="24" height="24" viewBox="0 0 24 24" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5V7" transform="rotate(0 12 12)" opacity="0.2"/><path d="M12 2.5V7" transform="rotate(45 12 12)" opacity="0.3"/><path d="M12 2.5V7" transform="rotate(90 12 12)" opacity="0.4"/><path d="M12 2.5V7" transform="rotate(135 12 12)" opacity="0.5"/><path d="M12 2.5V7" transform="rotate(180 12 12)" opacity="0.6"/><path d="M12 2.5V7" transform="rotate(225 12 12)" opacity="0.7"/><path d="M12 2.5V7" transform="rotate(270 12 12)" opacity="0.8"/><path d="M12 2.5V7" transform="rotate(315 12 12)" opacity="0.9"/></svg><span id="waitText"></span></p>
     </div>
@@ -144,7 +145,8 @@
       dead: "This link doesn't work", deadSub: `Nobody was alerted. If it's urgent, call ${NOV}.`,
       fail: "The alert wasn't sent", failSub: `${NOV} was not alerted. Try again, or call.`,
       unsure: "We're not sure it was sent", unsureSub: `Check your internet and try again, or call ${NOV}.`,
-      many: 'Too many alerts in the last hour', manySub: `${NOV} was not alerted this time. Please call instead.`
+      many: 'Too many alerts in the last hour', manySub: `${NOV} was not alerted this time. Please call instead.`,
+      lost: `We can't check if ${NOV} saw it`, lostSub: 'Your internet may be off. Try calling.', deadOnly: `If it's urgent, call ${NOV}.`, retry: 'Try again', cancel: 'Cancel'
     },
     he: {
       title: 'לצלצל ל-Nov',
@@ -162,7 +164,8 @@
       dead: 'הקישור הזה לא עובד', deadSub: `לא נשלחה התראה. אם זה דחוף, כדאי להתקשר ל-${NOV}.`,
       fail: 'ההתראה לא נשלחה', failSub: `ההתראה לא הגיעה ל-${NOV}. אפשר לנסות שוב או להתקשר.`,
       unsure: 'לא בטוח שההתראה נשלחה', unsureSub: `כדאי לבדוק את האינטרנט ולנסות שוב, או להתקשר ל-${NOV}.`,
-      many: 'יותר מדי התראות בשעה האחרונה', manySub: 'הפעם לא נשלחה התראה. עדיף להתקשר.'
+      many: 'יותר מדי התראות בשעה האחרונה', manySub: 'הפעם לא נשלחה התראה. עדיף להתקשר.',
+      lost: `אי אפשר לבדוק אם ההתראה נראתה אצל ${NOV}`, lostSub: 'אולי אין אינטרנט. כדאי להתקשר.', deadOnly: `אם זה דחוף, כדאי להתקשר ל-${NOV}.`, retry: 'לנסות שוב', cancel: 'ביטול'
     }
   };
   const asked = new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
@@ -173,7 +176,9 @@
   document.title = W.title;
 
   const $ = id => document.getElementById(id);
-  const token = location.hash.slice(1).toLowerCase();
+  // Only the 32 secret characters count, so a dot or bracket that a chat app
+  // glued to the end of the link doesn't break it.
+  const token = (location.hash.match(/^#([0-9a-f]{32})(?![0-9a-z])/i) || ['', ''])[1].toLowerCase();
 
   // What this browser remembers. Private browsing may refuse; then the page
   // still rings, it just asks for the name again next time.
@@ -188,24 +193,31 @@
   }
 
   // screen: ring | sent | saw | change | dead | fail | unsure | many
-  const s = { screen: 'ring', name: store.get('name'), busy: false, problem: null, ringId: null, at: 0, nameSent: false };
+  // sentIds: every alert of the last minutes, because Nov may stop the first
+  // one after a second was sent. okAt: the last time the server really said
+  // "not seen yet". lost: the last check got no answer.
+  const s = { screen: 'ring', name: cleanName(store.get('name') || '') || null, busy: false, saving: false, problem: null, ringId: null, sentIds: [], at: 0, okAt: 0, lost: false, nameSent: false };
 
   let ringShownAt = 0;
 
   // Shows the current screen. The name box is only hidden or shown, never
   // rebuilt, so an update can't wipe what someone is typing.
   function draw() {
-    const late = s.screen === 'sent' && Date.now() - s.at >= LATE_AFTER;
+    // "Hasn't seen it yet" is only said when the server just told us so.
+    const waited = s.screen === 'sent' && Date.now() - s.at >= LATE_AFTER;
+    const lost = waited && s.lost;
+    const late = waited && !lost && s.okAt - s.at >= LATE_AFTER;
+    const over = late || lost;
     const time = new Date(s.at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
     const askName = s.screen === 'change' || (['sent', 'saw'].includes(s.screen) && !s.nameSent);
-    const canRing = ['ring', 'fail', 'unsure'].includes(s.screen) || late;
+    const canRing = ['ring', 'fail', 'unsure'].includes(s.screen) || over;
     // The small line, the big words, and the line under them.
     const [top, head, sub] = {
       ring: [W.silent, NOV, ''],
-      sent: [late ? W.late : W.sent, NOV, ''],
+      sent: [lost ? W.lost : late ? W.late : W.sent, NOV, ''],
       saw: [W.sawTop(time), W.saw, s.nameSent ? '' : W.sawNoName],
       change: ['', NOV, ''],
-      dead: ['', W.dead, W.deadSub],
+      dead: ['', W.dead, s.sentIds.length ? W.deadOnly : W.deadSub],
       fail: ['', W.fail, W.failSub],
       unsure: ['', W.unsure, W.unsureSub],
       many: ['', W.many, W.manySub]
@@ -217,7 +229,7 @@
     put('head', head);
     put('sub', sub);
     put('waitText', W.wait);
-    $('wait').hidden = s.screen !== 'sent' || late;
+    $('wait').hidden = s.screen !== 'sent' || over;
 
     // A quick double tap on another button must never land on Ring.
     if (canRing && $('ring').hidden) ringShownAt = Date.now();
@@ -225,21 +237,22 @@
     $('ring').disabled = s.busy;
     put('ringText', s.busy ? W.sending : s.screen === 'ring' ? W.ring : W.again);
 
-    const facts = s.screen === 'sent' && !late && s.nameSent;
+    const facts = s.screen === 'sent' && !over && s.nameSent;
     $('facts').hidden = !facts;
     put('sentAt', W.sentAt); put('sentTime', time);
     put('from', W.from); put('fromName', s.name || '');
 
     $('form').hidden = !askName;
-    $('save').disabled = s.busy;
+    $('save').disabled = s.busy || s.saving;
     put('formHead', s.screen === 'change' ? W.changeHead : W.who);
     put('formSub', s.screen === 'change' ? W.changeSub : W.whoSub);
     put('label', W.label);
     put('save', s.screen === 'change' ? W.keep : W.save);
     put('problem', s.problem || '');
 
-    put('foot', s.screen === 'ring' ? (s.name ? W.known(s.name) : W.foot) : late ? W.lateSub : facts ? W.sentSub : '');
-    put('more', s.screen === 'ring' && s.name ? W.change : s.screen === 'saw' ? W.back : '');
+    put('foot', s.screen === 'ring' ? (s.name ? W.known(s.name) : W.foot) : lost ? W.lostSub : late ? W.lateSub : facts ? W.sentSub : '');
+    put('more', s.screen === 'ring' && s.name ? W.change : s.screen === 'saw' ? W.back : s.screen === 'many' ? W.retry : s.screen === 'change' ? W.cancel : '');
+    $('more').disabled = s.busy;
     $('end').hidden = !$('foot').textContent && !$('more').textContent;
     $('end').classList.toggle('down', !canRing && !facts && !askName);
   }
@@ -265,60 +278,87 @@
   }
 
   async function ring() {
-    if (s.busy || Date.now() - ringShownAt < 500) return;
+    if (s.busy || s.saving || Date.now() - ringShownAt < 500) return;
+    // A name typed but not sent yet goes along with the ring.
+    const typed = $('form').hidden ? null : cleanName($('name').value);
+    if (typed) { s.name = typed; store.set('name', typed); }
     s.busy = true; s.problem = null; draw();
     let answer;
     try { answer = await ask('ring', s.name ? { name: s.name } : {}); } catch { answer = null; }
     s.busy = false;
     if (answer && answer.ring_id) {
-      Object.assign(s, { screen: 'sent', ringId: answer.ring_id, at: Date.now(), nameSent: Boolean(s.name) });
-      store.set('ring', JSON.stringify({ id: s.ringId, at: s.at, nameSent: s.nameSent }));
+      Object.assign(s, { screen: 'sent', ringId: answer.ring_id, at: Date.now(), okAt: 0, lost: false, nameSent: Boolean(s.name) });
+      // Nov may stop an earlier alert instead, so that one gets the name too.
+      if (s.name) s.sentIds.filter(id => id !== answer.ring_id).forEach(id => ask('name', { ring_id: id, name: s.name }).catch(() => {}));
+      s.sentIds = [...new Set([answer.ring_id, ...s.sentIds])].slice(0, 5);
+      remember();
     } else {
       s.screen = { dead_link: 'dead', not_sent: 'fail', too_many: 'many' }[answer && answer.error] || 'unsure';
     }
     draw();
     scrollTo(0, 0);
+    $('head').focus({ preventScroll: true });
+  }
+
+  // Keeps the last alert, so reopening the page shows it. "link" stops an
+  // alert from one person's link showing up on another person's.
+  function remember() {
+    store.set('ring', JSON.stringify({ link: token.slice(-6), id: s.ringId, ids: s.sentIds, at: s.at, nameSent: s.nameSent }));
+  }
+
+  // The same cleaning the server does, so the page shows the name Nov sees.
+  function cleanName(raw) {
+    return Array.from(raw.replace(/[\p{Cc}%]/gu, ' ').replace(/\s+/g, ' ').trim()).slice(0, 40).join('').trim();
   }
 
   async function saveName(event) {
     event.preventDefault();
-    if (s.busy) return;
-    const name = $('name').value.trim();
+    if (s.busy || s.saving) return;
+    const name = cleanName($('name').value);
     if (!name) { s.problem = W.empty; draw(); $('name').focus(); return; }
     s.name = name; store.set('name', name); s.problem = null;
-    if (s.screen === 'change') { s.screen = 'ring'; draw(); return; }
-    s.busy = true; draw();
+    if (s.screen === 'change') { s.screen = 'ring'; draw(); $('head').focus({ preventScroll: true }); return; }
+    s.saving = true; draw();
     let answer;
     try { answer = await ask('name', { ring_id: s.ringId, name }); } catch { answer = null; }
-    s.busy = false;
+    s.saving = false;
     if (answer && 'seen' in answer) {
       s.nameSent = true;
-      if (s.screen === 'sent') store.set('ring', JSON.stringify({ id: s.ringId, at: s.at, nameSent: true }));
+      if (s.screen === 'sent') remember();
       if (answer.seen) saw();
     } else s.problem = W.nameFail;
     draw();
+    if (s.nameSent) $('head').focus({ preventScroll: true });
   }
 
-  function saw() { s.screen = 'saw'; store.set('ring', null); }
+  function saw() { s.screen = 'saw'; s.sentIds = []; store.set('ring', null); }
 
   // Asks whether Nov saw it. A failed check changes nothing on screen.
   let checking = false;
   async function check() {
-    if (s.screen !== 'sent') return;
+    // Also after a failed "Ring again": Nov may still see the alert before it.
+    const waiting = ['sent', 'fail', 'unsure', 'many'].includes(s.screen) && s.sentIds.length;
+    if (!waiting) return;
     draw(); // time may have made it "late"
-    if (checking || document.hidden) return;
+    if (checking || document.hidden || s.busy || s.saving) return;
     checking = true;
-    const id = s.ringId;
-    try {
-      const answer = await ask('status', { ring_id: id });
-      if (answer.seen && s.ringId === id && s.screen === 'sent') { saw(); draw(); }
-    } catch {} finally { checking = false; }
+    const ids = s.sentIds;
+    const answers = await Promise.all(ids.map(id => ask('status', { ring_id: id }).catch(() => null)));
+    checking = false;
+    // Something else happened meanwhile (a new ring, or a name being sent).
+    if (s.sentIds !== ids || s.busy || s.saving) return;
+    const seen = answers.findIndex(a => a && a.seen);
+    if (seen >= 0) { s.ringId = ids[seen]; saw(); }
+    else if (answers[0] && 'seen' in answers[0]) { s.okAt = Date.now(); s.lost = false; }
+    else s.lost = true;
+    draw();
   }
 
   $('ring').onclick = ring;
   $('form').onsubmit = saveName;
   $('more').onclick = () => {
-    if (s.screen === 'saw') s.screen = 'ring';
+    if (s.busy) return;
+    if (['saw', 'many', 'change'].includes(s.screen)) s.screen = 'ring';
     else { s.screen = 'change'; $('name').value = s.name || ''; }
     s.problem = null; draw();
     if (s.screen === 'change') $('name').focus();
@@ -332,7 +372,9 @@
   else {
     try {
       const last = JSON.parse(store.get('ring'));
-      if (last && Date.now() - last.at < KEEP_RING) Object.assign(s, { screen: 'sent', ringId: last.id, at: last.at, nameSent: last.nameSent });
+      if (last && (!last.link || last.link === token.slice(-6)) && Date.now() - last.at < KEEP_RING) {
+        Object.assign(s, { screen: 'sent', ringId: last.id, sentIds: last.ids || [last.id], at: last.at, nameSent: last.nameSent });
+      }
     } catch {}
     ask('open').then(a => { if (a.error === 'dead_link') { s.screen = 'dead'; draw(); } }).catch(() => {});
   }

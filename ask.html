@@ -71,7 +71,8 @@
   const $ = id => document.getElementById(id);
   // One random id per page visit, so trying again after bad internet can't
   // save the same answers twice.
-  const id = crypto.randomUUID();
+  // Changed answers get a new id, or the server would keep only the old ones.
+  let id = crypto.randomUUID(), lastText = null;
 
   // Shows what went wrong above the button.
   function problem(text) {
@@ -84,11 +85,15 @@
     const [last_use, helped, opinion] = ['a1', 'a2', 'a3'].map(x => $(x).value.trim());
     if (!last_use && !helped && !opinion) return problem('Answer at least one question first.');
     $('problem').hidden = true;
+    const text = JSON.stringify([last_use, helped, opinion]);
+    if (lastText !== null && text !== lastText) id = crypto.randomUUID();
+    lastText = text;
     $('send').disabled = true;
     $('send').textContent = 'Sending…';
     try {
       const answer = await fetch(TABLE, {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ id, last_use, helped, opinion })
       });
